@@ -1,0 +1,37 @@
+%%{init: {"flowchart": {"fontSize": 16}}}%%
+graph TB
+    subgraph origin["the lunch money story"]
+        A["wall street dirty little secret"]
+        B["stealing other kids lunch money"]
+        C["let me borrow two dollars i ll bring you five next week"]
+        D["those poor kids from eighth grade"]
+    end
+
+    subgraph wisdom["what i learned"]
+        E["greed is your number one enemy"]
+        F["never trust an investment adviser"]
+        G["cash out when you re ahead"]
+        H["volatility is your ally stability your enemy"]
+    end
+
+    subgraph pitch["the master trader"]
+        I["day trading fastest track to wealth"]
+        J["four million dollars in the stock market"]
+        K["beach front home on california coast with cash"]
+    end
+
+    A --> B
+    B --> C
+    C -.-> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+    I --> J
+    J --> K
+
+    B -.-> G
+    E --> C
+    I --> E
+    K -.-> A

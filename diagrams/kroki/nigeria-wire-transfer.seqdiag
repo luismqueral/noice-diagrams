@@ -1,0 +1,9 @@
+seqdiag {
+  Beneficiary -> "Mr. Alex Williams\nWire Transfer Dept." [label = "part payment of your contract fund"];
+  Beneficiary <-- "Mr. Alex Williams\nWire Transfer Dept.";
+  "Mr. Alex Williams\nWire Transfer Dept." -> "Union Bank of Nigeria" [label = "transfer is irrevocable indivisible"];
+  "Union Bank of Nigeria" -> "Personal Identification\nComputerized Sealed Numbers" [label = "contract involving nigerian government"];
+  "Personal Identification\nComputerized Sealed Numbers" --> Beneficiary [label = "contact director foreign operations Madrid Spain"];
+  Beneficiary [color = "lightyellow"];
+  "Union Bank of Nigeria" [color = "wheat"];
+}

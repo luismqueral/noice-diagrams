@@ -1,0 +1,7 @@
+seqdiag {
+  "Barry Castillo" -> "messagelabs.com" [label = "just to her"];
+  "messagelabs.com" -> "144.189.100.102" [label = "deliver"];
+  "144.189.102" <-- "messagelabs.com" [label = "550 host down"];
+  "messagelabs.com" --> "Barry Castillo" [label = "failure notice"];
+  "soft viagra" [label = "message body"];
+}

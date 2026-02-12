@@ -1,0 +1,81 @@
+<svg version="1.1" baseProfile="full" width="357.0" height="306.0" viewBox="0 0 357 306" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >[University Degree|bachelors; masters; mba; phd]
+	[Life Experience|present knowledge]
+	[No Tests|classes; books; interviews]
+	[University Degree]-:&gt;[Life Experience]
+	[University Degree]-:&gt;[No Tests]</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="normal" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="transparent">
+				<rect x="0.0" y="0.0" height="306.0" width="357.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#eee8d5" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<path d="M105.3 113.0 L83 133 L83 156.16666666666666 L83.0 156.2 " fill="none"></path>
+					<path d="M77.7 156.2 L83.0 156.2 L88.3 156.2 L83.0 169.5 Z"></path>
+					<path d="M231.2 113.0 L253.5 133 L253.5 139.66666666666666 L253.5 139.7 " fill="none"></path>
+					<path d="M248.2 139.7 L253.5 139.7 L258.8 139.7 L253.5 153.0 Z"></path>
+					<g data-name="University Degree">
+						<g fill="#eee8d5" stroke="#33322E" data-name="University Degree">
+							<rect x="89.8" y="0.0" height="113.0" width="157.0" data-name="University Degree"></rect>
+							<path d="M89.8 32.0 L246.8 32.0" fill="none" data-name="University Degree"></path>
+						</g>
+						<g transform="translate(89.75, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="University Degree" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="University Degree" data-compartment="0">
+								<text x="70.5" y="14.1" stroke="none" text-anchor="middle" data-name="University Degree" data-compartment="0">University Degree</text>
+								
+							</g>
+						</g>
+						<g transform="translate(89.75, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="University Degree" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="University Degree" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="University Degree" data-compartment="1">bachelors</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="University Degree" data-compartment="1">masters</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="University Degree" data-compartment="1">mba</text>
+								<text x="0.0" y="62.7" stroke="none" data-name="University Degree" data-compartment="1">phd</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="Life Experience">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Life Experience">
+							<rect x="0.0" y="169.5" height="64.0" width="166.0" data-name="Life Experience"></rect>
+							<path d="M0.0 201.5 L166.0 201.5" fill="none" data-name="Life Experience"></path>
+						</g>
+						<g transform="translate(0, 169.5)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Life Experience" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Life Experience" data-compartment="0">
+								<text x="75.0" y="14.1" stroke="none" text-anchor="middle" data-name="Life Experience" data-compartment="0">Life Experience</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 201.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Life Experience" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Life Experience" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="Life Experience" data-compartment="1">present knowledge</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="No Tests">
+						<g fill="#eee8d5" stroke="#33322E" data-name="No Tests">
+							<rect x="206.0" y="153.0" height="97.0" width="95.0" data-name="No Tests"></rect>
+							<path d="M206.0 185.0 L301.0 185.0" fill="none" data-name="No Tests"></path>
+						</g>
+						<g transform="translate(206, 153)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="No Tests" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="No Tests" data-compartment="0">
+								<text x="39.5" y="14.1" stroke="none" text-anchor="middle" data-name="No Tests" data-compartment="0">No Tests</text>
+								
+							</g>
+						</g>
+						<g transform="translate(206, 185)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="No Tests" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="No Tests" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="No Tests" data-compartment="1">classes</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="No Tests" data-compartment="1">books</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="No Tests" data-compartment="1">interviews</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

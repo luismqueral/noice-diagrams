@@ -1,0 +1,8 @@
+blockdiag {
+  "ReliaQuote" -> "10 year level term";
+  "250000" -> "500000" [label = "coverage"];
+  "35 male" -> "10.33 monthly";
+  "55 male" -> "44.89 monthly";
+  "life can change" -> "instant";
+  "ReliaQuote" [color = "coral"];
+}

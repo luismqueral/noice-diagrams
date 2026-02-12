@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEXICAL FREQUENCY MATRIX v3.0 — TERM EXTRACTION</title>
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a0e17;
+    color: #c8d6e5;
+    font-family: 'IBM Plex Sans', sans-serif;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+
+  #header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 44px;
+    background: linear-gradient(180deg, #111827 0%, #0d1117 100%);
+    border-bottom: 1px solid #1e293b;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 100;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  #header .title { color: #38bdf8; font-weight: 700; letter-spacing: 2px; font-size: 11px; }
+  #header .meta { color: #64748b; font-size: 10px; }
+  #header .live { color: #22c55e; animation: blink 2s infinite; }
+
+  #sidebar {
+    position: fixed;
+    top: 44px; left: 0;
+    width: 200px;
+    bottom: 0;
+    background: rgba(13, 17, 23, 0.94);
+    border-right: 1px solid #1e293b;
+    padding: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+  }
+
+  #sidebar h3 {
+    color: #38bdf8;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .scale-item { display: flex; align-items: center; margin-bottom: 6px; font-size: 9px; color: #64748b; }
+  .scale-dot { width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; }
+
+  #cloud-wrap {
+    position: fixed;
+    top: 44px;
+    left: 200px;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .word { font-family: 'JetBrains Mono', monospace; cursor: pointer; transition: all 0.2s; }
+  .word:hover { fill: #38bdf8 !important; }
+
+  .classification {
+    position: fixed;
+    bottom: 12px;
+    right: 20px;
+    padding: 6px 10px;
+    border: 1px solid #f59e0b;
+    border-radius: 4px;
+    color: #f59e0b;
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+</style>
+</head>
+<body>
+
+<div id="header">
+  <span class="title">LEXICAL FREQUENCY MATRIX</span>
+  <span class="meta">
+    <span class="live">● LIVE</span>
+    <span>v3.0</span>
+    <span>|</span>
+    <span>TERM EXTRACTION — TF-IDF NORMALIZED</span>
+  </span>
+</div>
+
+<div id="sidebar">
+  <h3>FREQUENCY SCALE</h3>
+  <div class="scale-item"><span class="scale-dot" style="background:#38bdf8"></span> 800+</div>
+  <div class="scale-item"><span class="scale-dot" style="background:#22c55e"></span> 400–800</div>
+  <div class="scale-item"><span class="scale-dot" style="background:#f59e0b"></span> 200–400</div>
+  <div class="scale-item"><span class="scale-dot" style="background:#64748b"></span> &lt;200</div>
+</div>
+
+<div id="cloud-wrap"></div>
+<div class="classification">UNCLASSIFIED</div>
+
+<script>
+  // Absurd "institutional" word cloud from spam phrases
+  const words = [
+    { text: 'viagra', size: 92 },
+    { text: 'cialis', size: 78 },
+    { text: 'nigeria', size: 85 },
+    { text: 'million', size: 72 },
+    { text: 'dollars', size: 88 },
+    { text: 'lottery', size: 65 },
+    { text: 'winner', size: 58 },
+    { text: 'account', size: 82 },
+    { text: 'click', size: 90 },
+    { text: 'suspended', size: 54 },
+    { text: 'safeharbor', size: 48 },
+    { text: 'wire', size: 62 },
+    { text: 'transfer', size: 68 },
+    { text: 'prince', size: 55 },
+    { text: 'reza', size: 42 },
+    { text: 'abdulla', size: 40 },
+    { text: 'erectile', size: 52 },
+    { text: 'pharmacy', size: 58 },
+    { text: 'homeland', size: 45 },
+    { text: 'security', size: 70 },
+    { text: 'investment', size: 64 },
+    { text: 'congratulations', size: 48 },
+    { text: 'approval', size: 56 },
+    { text: 'refinance', size: 50 },
+    { text: 'mortgage', size: 54 },
+    { text: 'brochure', size: 38 },
+    { text: 'teeth', size: 44 },
+    { text: 'extra time', size: 46 },
+    { text: 'focus group', size: 40 },
+    { text: 'euro', size: 42 },
+  ];
+
+  const width = window.innerWidth - 220;
+  const height = window.innerHeight - 44;
+
+  const svg = d3.select('#cloud-wrap').append('svg')
+    .attr('width', width)
+    .attr('height', height);
+
+  const color = d3.scaleQuantize()
+    .domain([0, 100])
+    .range(['#64748b', '#f59e0b', '#22c55e', '#38bdf8']);
+
+  // Simple cloud layout: spiral placement
+  const centerX = width / 2;
+  const centerY = height / 2;
+  let angle = 0;
+  const radiusStep = 8;
+
+  words.forEach((w, i) => {
+    const r = 30 + (i % 8) * 45;
+    const a = angle;
+    angle += 0.6;
+    w.x = centerX + r * Math.cos(a);
+    w.y = centerY + r * Math.sin(a);
+  });
+
+  svg.selectAll('text')
+    .data(words)
+    .join('text')
+    .attr('class', 'word')
+    .attr('x', d => d.x)
+    .attr('y', d => d.y)
+    .attr('text-anchor', 'middle')
+    .attr('dominant-baseline', 'middle')
+    .attr('font-size', d => Math.min(d.size, 36) + 'px')
+    .attr('fill', d => color(d.size))
+    .attr('font-family', 'JetBrains Mono, monospace')
+    .text(d => d.text);
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<svg version="1.1" baseProfile="full" width="450.0" height="240.0" viewBox="0 0 450 240" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >[Widow|4.5 million; 20 percent offer]
+	[Security Company|deposited amount]
+	[Lawyer|beneficiary application]
+	[Widow]-:&gt;[Security Company]
+	[Widow]-:&gt;[Lawyer]</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="normal" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="transparent">
+				<rect x="0.0" y="0.0" height="240.0" width="450.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#eee8d5" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<path d="M117.5 79.3 L80 100 L80 106.66666666666667 L80.0 106.7 " fill="none"></path>
+					<path d="M74.7 106.7 L80.0 106.7 L85.3 106.7 L80.0 120.0 Z"></path>
+					<path d="M259.5 79.3 L297 100 L297 106.66666666666667 L297.0 106.7 " fill="none"></path>
+					<path d="M291.7 106.7 L297.0 106.7 L302.3 106.7 L297.0 120.0 Z"></path>
+					<g data-name="Widow">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Widow">
+							<rect x="117.5" y="0.0" height="80.0" width="142.0" data-name="Widow"></rect>
+							<path d="M117.5 32.0 L259.5 32.0" fill="none" data-name="Widow"></path>
+						</g>
+						<g transform="translate(117.5, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Widow" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Widow" data-compartment="0">
+								<text x="63.0" y="14.1" stroke="none" text-anchor="middle" data-name="Widow" data-compartment="0">Widow</text>
+								
+							</g>
+						</g>
+						<g transform="translate(117.5, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Widow" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Widow" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="Widow" data-compartment="1">4.5 million</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="Widow" data-compartment="1">20 percent offer</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="Security Company">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Security Company">
+							<rect x="0.0" y="120.0" height="64.0" width="160.0" data-name="Security Company"></rect>
+							<path d="M0.0 152.0 L160.0 152.0" fill="none" data-name="Security Company"></path>
+						</g>
+						<g transform="translate(0, 120)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Security Company" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Security Company" data-compartment="0">
+								<text x="72.0" y="14.1" stroke="none" text-anchor="middle" data-name="Security Company" data-compartment="0">Security Company</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 152)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Security Company" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Security Company" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="Security Company" data-compartment="1">deposited amount</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="Lawyer">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Lawyer">
+							<rect x="200.0" y="120.0" height="64.0" width="194.0" data-name="Lawyer"></rect>
+							<path d="M200.0 152.0 L394.0 152.0" fill="none" data-name="Lawyer"></path>
+						</g>
+						<g transform="translate(200, 120)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Lawyer" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Lawyer" data-compartment="0">
+								<text x="89.0" y="14.1" stroke="none" text-anchor="middle" data-name="Lawyer" data-compartment="0">Lawyer</text>
+								
+							</g>
+						</g>
+						<g transform="translate(200, 152)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Lawyer" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Lawyer" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="Lawyer" data-compartment="1">beneficiary application</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

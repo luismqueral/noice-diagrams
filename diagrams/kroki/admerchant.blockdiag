@@ -1,0 +1,8 @@
+blockdiag {
+  "AdMerchant" -> "sell ad space" -> "earn revenues";
+  "AdMerchant" -> "no software install";
+  "AdMerchant" -> "total control";
+  "payments" -> "automatic";
+  "free to join" -> "premium entry";
+  "AdMerchant" [color = "coral"];
+}

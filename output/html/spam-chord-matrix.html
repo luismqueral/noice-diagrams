@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INTER-ACTOR RELATIONSHIP MATRIX v2.0 — CLASSIFIED</title>
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a0e17;
+    color: #c8d6e5;
+    font-family: 'IBM Plex Sans', sans-serif;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+
+  #header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 44px;
+    background: linear-gradient(180deg, #111827 0%, #0d1117 100%);
+    border-bottom: 1px solid #1e293b;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 100;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+  }
+
+  #header .title { color: #38bdf8; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+  #header .meta { color: #64748b; font-size: 10px; }
+  #header .meta .live { color: #22c55e; animation: blink 2s infinite; }
+
+  #sidebar {
+    position: fixed;
+    top: 44px; left: 0;
+    width: 220px;
+    bottom: 0;
+    background: rgba(13, 17, 23, 0.94);
+    border-right: 1px solid #1e293b;
+    padding: 16px 14px;
+    z-index: 90;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+  }
+
+  #sidebar h3 {
+    color: #38bdf8;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #1e293b;
+  }
+
+  .actor-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 6px;
+    font-size: 9px;
+  }
+
+  .actor-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 8px;
+  }
+
+  .classification {
+    position: fixed;
+    bottom: 12px;
+    left: 14px;
+    padding: 6px 10px;
+    border: 1px solid #f59e0b;
+    border-radius: 4px;
+    color: #f59e0b;
+    font-size: 8px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  #viz {
+    position: fixed;
+    top: 44px;
+    left: 220px;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  #viz svg {
+    max-width: 100%;
+    max-height: 100%;
+    filter: drop-shadow(0 0 20px rgba(56, 189, 248, 0.08));
+  }
+
+  .chord path { fill-opacity: 0.7; stroke: #1e293b; stroke-width: 1; cursor: pointer; }
+  .chord path:hover { fill-opacity: 1; }
+  .group-label { font-family: 'JetBrains Mono', monospace; font-size: 9px; fill: #94a3b8; }
+
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+</style>
+</head>
+<body>
+
+<div id="header">
+  <span class="title">INTER-ACTOR RELATIONSHIP MATRIX</span>
+  <span class="meta">
+    <span class="live">● LIVE</span>
+    <span>v2.0</span>
+    <span>|</span>
+    <span>CHORD TOPOLOGY</span>
+    <span>|</span>
+    <span id="ts"></span>
+  </span>
+</div>
+
+<div id="sidebar">
+  <h3>ACTOR CLASSIFICATION</h3>
+  <div class="actor-row"><span class="actor-dot" style="background:#38bdf8"></span> Mr. Reza Abdulla</div>
+  <div class="actor-row"><span class="actor-dot" style="background:#22c55e"></span> Daniel Kabila</div>
+  <div class="actor-row"><span class="actor-dot" style="background:#f59e0b"></span> SafeHarbor Dept</div>
+  <div class="actor-row"><span class="actor-dot" style="background:#ef4444"></span> Nigeria UBN</div>
+  <div class="actor-row"><span class="actor-dot" style="background:#a78bfa"></span> Spur-M Blend</div>
+  <div class="actor-row"><span class="actor-dot" style="background:#06b6d4"></span> Cialis/Viagra</div>
+  <div class="actor-row"><span class="actor-dot" style="background:#f97316"></span> Lottery Spain</div>
+  <div class="actor-row"><span class="actor-dot" style="background:#84cc16"></span> Your Inbox</div>
+  <div class="classification">UNCLASSIFIED</div>
+</div>
+
+<div id="viz"></div>
+
+<script>
+  document.getElementById('ts').textContent = new Date().toISOString().slice(0, 19) + 'Z';
+
+  // Absurd chord: relationships between spam actors
+  const matrix = [
+    [0, 12, 0, 45, 0, 8, 0, 20],   // Reza Abdulla
+    [0, 0, 0, 0, 0, 0, 30, 15],    // Daniel Kabila
+    [0, 0, 0, 0, 0, 5, 0, 60],     // SafeHarbor
+    [40, 0, 0, 0, 0, 0, 0, 50],    // Nigeria UBN
+    [0, 0, 0, 0, 0, 25, 0, 18],    // Spur-M
+    [8, 0, 5, 0, 25, 0, 0, 120],   // Cialis/Viagra
+    [0, 30, 0, 0, 0, 0, 0, 22],    // Lottery
+    [20, 15, 60, 50, 18, 120, 22, 0], // Inbox
+  ];
+
+  const actors = [
+    'Mr. Reza Abdulla',
+    'Daniel Kabila',
+    'SafeHarbor Dept',
+    'Nigeria UBN',
+    'Spur-M Blend',
+    'Cialis / Viagra',
+    'Lottery Spain',
+    'Your Inbox'
+  ];
+
+  const color = d3.scaleOrdinal()
+    .domain(actors)
+    .range(['#38bdf8','#22c55e','#f59e0b','#ef4444','#a78bfa','#06b6d4','#f97316','#84cc16']);
+
+  const chord = d3.chord()
+    .padAngle(0.04)
+    .sortSubgroups(d3.descending);
+
+  const arc = d3.arc()
+    .innerRadius(220)
+    .outerRadius(240);
+
+  const ribbon = d3.ribbon()
+    .radius(220);
+
+  const svg = d3.select('#viz').append('svg')
+    .attr('width', 700)
+    .attr('height', 700)
+    .attr('viewBox', [-350, -350, 700, 700]);
+
+  const g = svg.append('g');
+
+  const chords = chord(matrix);
+
+  g.selectAll('.group')
+    .data(chords.groups)
+    .join('path')
+    .attr('class', 'group')
+    .attr('fill', d => color(actors[d.index]))
+    .attr('stroke', d => d3.color(color(actors[d.index])).darker(0.5))
+    .attr('d', arc);
+
+  g.selectAll('.group-label')
+    .data(chords.groups)
+    .join('text')
+    .attr('class', 'group-label')
+    .attr('x', d => 270 * Math.cos((d.startAngle + d.endAngle) / 2))
+    .attr('y', d => 270 * Math.sin((d.startAngle + d.endAngle) / 2))
+    .attr('dy', '0.35em')
+    .attr('text-anchor', d => (d.startAngle + d.endAngle) / 2 > Math.PI ? 'end' : 'start')
+    .attr('transform', d => {
+      const a = (d.startAngle + d.endAngle) / 2;
+      return `rotate(${(a * 180 / Math.PI) - 90}) translate(0, -270) rotate(${90 - a * 180 / Math.PI})`;
+    })
+    .text(d => actors[d.index]);
+
+  g.selectAll('.chord')
+    .data(chords)
+    .join('path')
+    .attr('class', 'chord')
+    .attr('d', ribbon)
+    .attr('fill', d => color(actors[d.source.index]))
+    .attr('fill-opacity', 0.6);
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+digraph eogi {
+  rankdir=TB;
+  "Emerson Oil Gas" -> "Acadia Project";
+  "Acadia Project" -> "15 sections Alberta";
+  "Viking formation" -> "natural gas";
+  "49 percent" -> "working interest";
+  "600000" -> "drilled cased completed";
+  "EOGI symbol" -> "0.26 price";
+}

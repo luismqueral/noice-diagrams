@@ -1,0 +1,18 @@
+@startuml
+!theme plain
+skinparam backgroundColor transparent
+skinparam defaultFontSize 14
+skinparam sequenceMessageAlign center
+
+title NOTIFICATION PART PAYMENT ARREARS FROM NIGERIA\nTOTALLING US $ 10 MILLION
+
+actor "Beneficiary" as B
+participant "Mr. Alex Williams\nWire Transfer Dept." as A
+participant "Union Bank of Nigeria\n(UBN)" as U
+database "Personal Identification\nComputerized Sealed Numbers" as P
+
+B -> A : part payment of your contract fund
+A -> U : transfer is irrevocable indivisible
+U -> P : contract involving nigerian government
+P --> B : contact director foreign operations\nMadrid Spain
+@enduml

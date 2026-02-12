@@ -1,0 +1,19 @@
+[Annuity]
+*id
+rate
+commission
+issue_age
+
+[Agent]
+*id
+email
+phone
+state
+
+[Bonus]
+*id
+amount
+expires
+
+Annuity *--* Agent
+Bonus *--1 Annuity

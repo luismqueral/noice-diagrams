@@ -1,0 +1,19 @@
+%%{init: {"er": {"fontSize": 14}}}%%
+erDiagram
+    ALLAN {
+        string address
+        string i_am_sending_my_coordinates
+        string expect_to_be_in_london
+    }
+    VINCENT {
+        string september_the_20th
+        string managing_director_research
+        string enron_corp
+    }
+    CONTACT {
+        string smith_street_room_ebl_962
+        string houston_tx_77002
+        string vkamins_at_enron
+    }
+    ALLAN ||--|| VINCENT : vince_kaminski
+    VINCENT }o--o{ CONTACT : phone_713_853_3848

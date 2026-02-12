@@ -1,0 +1,8 @@
+blockdiag {
+  "Prestigious University" -> "bachelors masters mba phd";
+  "present knowledge" -> "life experience";
+  "no tests classes books" -> "diploma within days";
+  "1-425-790-3463" -> "24 hours";
+  "confidentiality assured" -> "no one turned down";
+  "Prestigious University" [color = "wheat"];
+}

@@ -1,0 +1,8 @@
+blockdiag {
+  "Contact Last Week" -> "Pre-Approved" [label = "refinance"];
+  "Pre-Approved" -> "149794 to 686214" [label = "negotiable"];
+  "Pre-Approved" -> "3.46 to 5.26 percent" [label = "rate"];
+  "quick form" -> "broker contact";
+  "Pre-Approved" [color = "lightgreen"];
+  "broker contact" [color = "coral"];
+}

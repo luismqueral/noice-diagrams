@@ -1,0 +1,78 @@
+<svg version="1.1" baseProfile="full" width="431.0" height="256.0" viewBox="0 0 431 256" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >[Mark W Monday|750 per day; ebay millionaire]
+	[Free Ebook|5 secrets; affiliate programs]
+	[Real Business|thousands deposited]
+	[Mark W Monday]-:&gt;[Free Ebook]
+	[Mark W Monday]-:&gt;[Real Business]</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="normal" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="transparent">
+				<rect x="0.0" y="0.0" height="256.0" width="431.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#eee8d5" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<path d="M111.1 80.0 L76.5 100 L76.5 106.66666666666667 L76.5 106.7 " fill="none"></path>
+					<path d="M71.2 106.7 L76.5 106.7 L81.8 106.7 L76.5 120.0 Z"></path>
+					<path d="M249.4 80.0 L284 100 L284 114.66666666666667 L284.0 114.7 " fill="none"></path>
+					<path d="M278.7 114.7 L284.0 114.7 L289.3 114.7 L284.0 128.0 Z"></path>
+					<g data-name="Mark W Monday">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Mark W Monday">
+							<rect x="108.3" y="0.0" height="80.0" width="144.0" data-name="Mark W Monday"></rect>
+							<path d="M108.3 32.0 L252.3 32.0" fill="none" data-name="Mark W Monday"></path>
+						</g>
+						<g transform="translate(108.25, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Mark W Monday" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Mark W Monday" data-compartment="0">
+								<text x="64.0" y="14.1" stroke="none" text-anchor="middle" data-name="Mark W Monday" data-compartment="0">Mark W Monday</text>
+								
+							</g>
+						</g>
+						<g transform="translate(108.25, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Mark W Monday" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Mark W Monday" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="Mark W Monday" data-compartment="1">750 per day</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="Mark W Monday" data-compartment="1">ebay millionaire</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="Free Ebook">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Free Ebook">
+							<rect x="0.0" y="120.0" height="80.0" width="153.0" data-name="Free Ebook"></rect>
+							<path d="M0.0 152.0 L153.0 152.0" fill="none" data-name="Free Ebook"></path>
+						</g>
+						<g transform="translate(0, 120)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Free Ebook" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Free Ebook" data-compartment="0">
+								<text x="68.5" y="14.1" stroke="none" text-anchor="middle" data-name="Free Ebook" data-compartment="0">Free Ebook</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 152)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Free Ebook" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Free Ebook" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="Free Ebook" data-compartment="1">5 secrets</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="Free Ebook" data-compartment="1">affiliate programs</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="Real Business">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Real Business">
+							<rect x="193.0" y="128.0" height="64.0" width="182.0" data-name="Real Business"></rect>
+							<path d="M193.0 160.0 L375.0 160.0" fill="none" data-name="Real Business"></path>
+						</g>
+						<g transform="translate(193, 128)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Real Business" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Real Business" data-compartment="0">
+								<text x="83.0" y="14.1" stroke="none" text-anchor="middle" data-name="Real Business" data-compartment="0">Real Business</text>
+								
+							</g>
+						</g>
+						<g transform="translate(193, 160)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Real Business" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Real Business" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="Real Business" data-compartment="1">thousands deposited</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

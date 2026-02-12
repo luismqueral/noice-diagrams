@@ -1,0 +1,5 @@
+[University Degree|bachelors; masters; mba; phd]
+[Life Experience|present knowledge]
+[No Tests|classes; books; interviews]
+[University Degree]-:>[Life Experience]
+[University Degree]-:>[No Tests]

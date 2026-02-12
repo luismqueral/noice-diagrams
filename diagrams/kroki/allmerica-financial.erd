@@ -1,0 +1,20 @@
+[Allmerica]
+*id
+brokerage
+variable_annuities
+wrap_programs
+
+[Lead]
+*id
+cpa_firm
+bank
+credit_union
+
+[Product]
+*id
+ira
+529_plan
+asset_allocation
+
+Allmerica *--* Lead
+Allmerica *--* Product

@@ -1,0 +1,7 @@
+seqdiag {
+  "Kennedy Financial" -> "Homeowner" [label = "pre-approved 200000"];
+  "Homeowner" -> "website" [label = "post approval form"];
+  "low fixed rate" -> "credit not a factor";
+  "limited time" -> "kxxjn.com";
+  "Homeowner" [color = "coral"];
+}

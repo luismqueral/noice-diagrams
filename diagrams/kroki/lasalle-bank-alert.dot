@@ -1,0 +1,8 @@
+digraph lasalle {
+  rankdir=TB;
+  "Lasalle Bank Member" -> "unauthorized third party";
+  "IP 24.123.125.75" -> "numerous login attempts";
+  "Account Verification" -> "72 hours";
+  "Balance" -> "personal information";
+  "800-285-6609" -> "contact lasalle";
+}

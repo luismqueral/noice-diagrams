@@ -1,0 +1,12 @@
+%%{init: {"stateDiagram": {"fontSize": 14}}}%%
+stateDiagram-v2
+    [*] --> dear_projecthoneypot
+    dear_projecthoneypot --> bulletproof: server for mailing
+    bulletproof --> specs: dedicated server
+    specs --> clean_ips: 1024 mb ram ddr p4 3.2 ghz
+    clean_ips --> china: 72 gb scsi 100 m fiber
+    china --> pricing: located in china
+    pricing --> use: us 599.00 per month
+    use --> bulk: bulk web hosting
+    bulk --> direct: direct and proxy mailing
+    direct --> [*]

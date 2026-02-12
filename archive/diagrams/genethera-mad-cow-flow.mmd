@@ -1,0 +1,35 @@
+%%{init: {"flowchart": {"fontSize": 16}}}%%
+graph TB
+    subgraph company["genethera inc"]
+        A["otc bb gtha"]
+        B["wheat ridge colorado"]
+        C["dr antonio milici chairman"]
+    end
+
+    subgraph science["live animal testing"]
+        D["beckman coulter collaboration"]
+        E["live animal blood test for mad cow"]
+        F["detect mad cow and chronic wasting disease"]
+        G["mad deer or elk cwd"]
+    end
+
+    subgraph impact["industry effect"]
+        H["end mass slaughters"]
+        I["save hundreds of millions of dollars each year"]
+        J["japan spent 60 to 120 million on 3 million post mortem tests"]
+    end
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+    I --> J
+
+    E --> H
+    F -.-> J
+    D -.-> I
+    A --> E

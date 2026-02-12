@@ -1,0 +1,132 @@
+---
+title: "UNIFIED INBOX ONTOLOGY (UIO) — Message Routing & Classification Framework Rev 2.1.4 // SOURCE: emails.csv // DOC ID: UIO-5728"
+---
+
+graph TB
+    %% ════════════════════════════════════════════════════════════
+    %% INTAKE MANIFEST — Real subjects from dataset
+    %% ════════════════════════════════════════════════════════════
+
+    subgraph INTAKE["⬡ INTAKE MANIFEST — Sector IM-01 // 5,728 messages"]
+        direction TB
+        I1["hello guys i'm bugging you for your completed questionnaire"]
+        I2["sacramento weather station fyi"]
+        I3["naturally irresistible your corporate identity"]
+        I4["unbelievable new homes made easy $454,169 pre-approved"]
+        I5["do not have money get software cds from here"]
+        I6["save your money buy getting this thing here"]
+        I7["from the enron india newsdesk jan 18 th newsclips"]
+        I8["4 color printing special request additional information now"]
+        I9["the stock trading gunslinger fanny is merrill but muzo not colza"]
+    end
+
+    %% ════════════════════════════════════════════════════════════
+    %% LEXICAL DECOMPOSITION — Body phrase extraction
+    %% ════════════════════════════════════════════════════════════
+
+    subgraph LEX["⬡ LEXICAL DECOMPOSITION — Dept LD-300 // ISO 27001"]
+        direction TB
+        L1["lf you've qot an active on-line business"]
+        L2["ometimes it takes only several seconds for your company"]
+        L3["247 sw 8 th st ste 181 miami fl 33130"]
+        L4["choose from a great variety of licensed love"]
+        L5["street london wln 9 aa urgent and very confident"]
+        L6["i've been using your product for 4 months now"]
+        L7["enouqh for a man but made for a woman ordering"]
+        L8["male 60 $500,000 aneurysm standard preferred"]
+        L9["little as two hours a week work from home"]
+    end
+
+    %% ════════════════════════════════════════════════════════════
+    %% SENTIMENT ALLOCATION MATRIX
+    %% ════════════════════════════════════════════════════════════
+
+    subgraph SAM["⬡ SENTIMENT ALLOCATION MATRIX — SAM-7 // RESTRICTED"]
+        direction LR
+        S1["dorcas pittman<br/><i>homeowner</i>"]
+        S2["vince j kaminski<br/><i>hou / ect</i>"]
+        S3["krishna from my group<br/><i>resco participation</i>"]
+        S4["angelika staude<br/><i>powerisk 2001</i>"]
+        S5["barry castillo<br/><i>errectlon provided</i>"]
+        S6["scott tholan @ enron<br/><i>09/19/2000</i>"]
+    end
+
+    %% ════════════════════════════════════════════════════════════
+    %% CATEGORY ASSIGNMENT — Nonsensical routing
+    %% ════════════════════════════════════════════════════════════
+
+    subgraph CAT["⬡ CATEGORY ASSIGNMENT — Routing Table RT-400"]
+        direction TB
+        C1["HAM-4360<br/>business edu and the new economy"]
+        C2["SPAM-1368<br/>medzonline sh groundsel op"]
+        C3["UNCERTAIN<br/>homeland security investments the terr"]
+        C4["FORWARDED<br/>mike a roberts hou ect 09/20/2000"]
+        C5["REPLY<br/>thanks for the invitation yes i shall attend"]
+    end
+
+    %% ════════════════════════════════════════════════════════════
+    %% OUTPUT SINK — Final destinations
+    %% ════════════════════════════════════════════════════════════
+
+    subgraph OUT["⬡ OUTPUT SINK — Destination Registry"]
+        direction LR
+        O1["Inbox<br/>faculty information sheet"]
+        O2["Junk<br/>lose 20 pounds in 10 days 27540"]
+        O3["Archive<br/>candlestick charts fyi fallout"]
+        O4["Trash<br/>tell these cam sluts what to do"]
+        O5["Pending<br/>manoj gupta interview schedule"]
+    end
+
+    %% ════════════════════════════════════════════════════════════
+    %% CROSS-REFERENCE — Absurd feedback loops
+    %% ════════════════════════════════════════════════════════════
+
+    subgraph XREF["⬡ CROSS-REFERENCE — XR-99 // LEGACY"]
+        X1["ben zhang any suggestions"]
+        X2["request additional information now click here"]
+        X3["please reply with no changes"]
+        X4["golden graphix 5110 azusa canyon rd irwindale ca"]
+    end
+
+    %% ════════════════════════════════════════════════════════════
+    %% PRIMARY FLOWS
+    %% ════════════════════════════════════════════════════════════
+
+    INTAKE ==> LEX
+    LEX ==> SAM
+    SAM ==> CAT
+    CAT ==> OUT
+
+    %% Cross-cutting
+    I3 --> L2
+    I4 --> S1
+    I7 --> S2
+    I5 --> L9
+    I6 --> S5
+    L3 --> X4
+    L7 --> C2
+    S6 --> C4
+    X2 --> O2
+
+    %% Feedback loops
+    O4 -.->|"bounce data"| INTAKE
+    O5 -.->|"reschedule"| X1
+    C3 -.->|"human review"| SAM
+
+    %% ════════════════════════════════════════════════════════════
+    %% STYLES — institutional palette
+    %% ════════════════════════════════════════════════════════════
+
+    classDef intakeNode fill:#2d3436,stroke:#636e72,color:#dfe6e9,stroke-width:1px
+    classDef lexNode fill:#0c2461,stroke:#e58e26,color:#dfe6e9,stroke-width:1px
+    classDef samNode fill:#1e3799,stroke:#4a69bd,color:#dfe6e9,stroke-width:1px
+    classDef catNode fill:#2d4059,stroke:#ea5455,color:#dfe6e9,stroke-width:1px
+    classDef outNode fill:#0a3d62,stroke:#78e08f,color:#78e08f,stroke-width:2px
+    classDef xrefNode fill:#2d3436,stroke:#b2bec3,color:#dfe6e9,stroke-width:1px
+
+    class I1,I2,I3,I4,I5,I6,I7,I8,I9 intakeNode
+    class L1,L2,L3,L4,L5,L6,L7,L8,L9 lexNode
+    class S1,S2,S3,S4,S5,S6 samNode
+    class C1,C2,C3,C4,C5 catNode
+    class O1,O2,O3,O4,O5 outNode
+    class X1,X2,X3,X4 xrefNode

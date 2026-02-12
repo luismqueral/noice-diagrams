@@ -1,0 +1,10 @@
+digraph easy {
+  rankdir=TB;
+  node [shape=box];
+  "Easy Email Searcher" -> "100000 addresses" [label="1 hour"];
+  "Easy Email Searcher" -> "5500 verify/min" [label="56kbps"];
+  "Easy Email Searcher" -> "multi-thread" [label="512 connections"];
+  "Easy Email Searcher" -> "32 bit Windows" [label="95/98/ME/2000/NT"];
+  "100000 addresses" -> "mail servers";
+  "5500 verify/min" -> "send while searching";
+}

@@ -1,0 +1,9 @@
+%%{init: {"stateDiagram": {"fontSize": 16}}}%%
+stateDiagram-v2
+    [*] --> washington_dc: if born in dc puerto rico guam
+    [*] --> fifty_states: if born in 50 united states
+    washington_dc --> us_citizen: you re right and i m wrong
+    fifty_states --> state_citizen: citizen of idaho ohio maine etc
+    state_citizen --> not_us_citizen: the state of the union in which you were born
+    us_citizen --> [*]
+    not_us_citizen --> [*]

@@ -1,0 +1,9 @@
+%%{init: {"stateDiagram": {"fontSize": 16}}}%%
+stateDiagram-v2
+    [*] --> fyi
+    fyi --> breckenridge: hello all
+    breckenridge --> cancelled: the breckenridge offsite
+    cancelled --> officially: has officially been cancelled
+    officially --> sheryl: sheryl lara and i
+    sheryl --> today: notifying everyone today
+    today --> [*]

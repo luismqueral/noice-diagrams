@@ -1,0 +1,19 @@
+@startuml
+!theme plain
+skinparam backgroundColor transparent
+skinparam defaultFontSize 14
+
+title SPUR-M FERTILITY BLEND TESTIMONIAL MATRIX\nVERIFIED BY BBB APPROVED BY VISA
+
+participant "Andrew H.\nLondon UK" as A
+participant "Spur-M" as S
+participant "Franz K.\nBonn Germany" as F
+participant "Roy B.\nEssex UK" as R
+
+A -> S : poor sperm count and motility
+S --> A : found your site and ordered
+F -> S : really does help improve fertility
+S --> F : sperm and semen motility
+R -> S : low semen and sperm count
+S --> R : wife is pregnant\ncan't be 100 percent sure
+@enduml

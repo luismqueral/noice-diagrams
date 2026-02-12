@@ -1,0 +1,18 @@
+%%{init: {"er": {"fontSize": 16}}}%%
+erDiagram
+    UNITED_TRUST_BANK {
+        string mr_alexander_george
+        string account_officer
+        string haymarket_london_sw1y
+    }
+    MORRIS_THOMPSON {
+        string died_plane_crash
+        string alaska_airlines_flight_261
+        string january_31_2000
+    }
+    NEXT_OF_KIN {
+        string wife_and_only_daughter
+        string account_with_us
+    }
+    UNITED_TRUST_BANK ||--o| MORRIS_THOMPSON : reply a s a p
+    MORRIS_THOMPSON ||--o{ NEXT_OF_KIN : since we got information

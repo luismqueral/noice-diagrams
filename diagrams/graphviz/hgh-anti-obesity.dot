@@ -1,0 +1,10 @@
+digraph hgh {
+  rankdir=LR;
+  node [shape=box, style=rounded];
+  "HGH Therapy" -> "lose weight while sleeping";
+  "HGH Therapy" -> "build muscle tone";
+  "HGH Therapy" -> "reverse aging";
+  "HGH Therapy" -> "increased libido";
+  "HGH Therapy" -> "wrinkle disappearance";
+  "NBC CBS CNN Oprah" -> "HGH Therapy" [style=dashed];
+}

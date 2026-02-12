@@ -1,0 +1,5 @@
+[Debt Termination|harassing stopped; millions legally]
+[Creditor|letters; calls]
+[Elimination Program|creditors off back]
+[Debt Termination]-:>[Creditor]
+[Debt Termination]-:>[Elimination Program]

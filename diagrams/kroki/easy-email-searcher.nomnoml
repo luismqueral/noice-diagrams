@@ -1,0 +1,5 @@
+[Easy Email Searcher|100000 addresses; 1 hour; 5500 verify per min; 512 threads]
+[Mail Server|reconnect; resume]
+[Windows|95; 98; ME; 2000; NT]
+[Easy Email Searcher]-:>[Mail Server]
+[Easy Email Searcher]-:>[Windows]

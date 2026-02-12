@@ -1,0 +1,19 @@
+[Merchant]
+*id
+business_name
+type
+credit_rating
+
+[Account]
+*id
++merchant_id
+approved_in_24_hours
+
+[Service]
+*id
+shipping
+warranty
+fraud_screening
+
+Merchant *--1 Account
+Account *--* Service

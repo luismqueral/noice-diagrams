@@ -1,0 +1,12 @@
+%%{init: {"sequence": {"fontSize": 16}}}%%
+sequenceDiagram
+    participant Barclays
+    participant Customers
+    participant FakeSite
+
+    Barclays->>Customers: important notice june 21 2005
+    Customers->>FakeSite: email claiming to be from barclays
+    FakeSite->>Customers: follow link to what appear to be barclays web site
+    Customers->>FakeSite: enter personal online banking details
+    Barclays->>Customers: barclays is in no way involved
+    Note over Barclays,FakeSite: the web site does not belong to us

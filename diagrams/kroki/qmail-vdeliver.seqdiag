@@ -1,0 +1,7 @@
+seqdiag {
+  "projecthoneypot" -> "stl7.startlogic.com" [label = "just to her"];
+  "stl7.startlogic.com" -> "vdeliver" [label = "info@itresults.net"];
+  "vdeliver" <-- "stl7" [label = "invalid virtual user"];
+  "qmail-send" --> "projecthoneypot" [label = "permanent error"];
+  "Barry Castillo" [color = "lightyellow"];
+}

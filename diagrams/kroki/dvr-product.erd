@@ -1,0 +1,17 @@
+[DVR]
+*id
+model
+record_time
+battery_hours
+
+[Manufacturer]
+*id
+telesystems
+edic_mini
+
+[Dealer]
+*id
+min_order_100
+
+DVR *--1 Manufacturer
+Dealer *--* DVR

@@ -1,0 +1,19 @@
+[Degree]
+*id
+bachelors
+masters
+mba
+phd
+
+[Applicant]
+*id
+knowledge
+life_experience
+
+[University]
+*id
+prestigious
+accredited
+
+Applicant *--* Degree
+Degree *--1 University

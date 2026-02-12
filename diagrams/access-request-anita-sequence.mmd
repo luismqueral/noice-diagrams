@@ -1,0 +1,11 @@
+%%{init: {"sequence": {"fontSize": 14}}}%%
+sequenceDiagram
+    participant System
+    participant Alternate
+    participant Stinson
+
+    System->>Alternate: request submitted access request
+    System->>Alternate: for anita dupont at enron dot com
+    Alternate->>System: you are listed as alternate data approver
+    System->>Stinson: please click approval to review
+    Note over System,Stinson: request id 000000000012741 approver stinson gibner

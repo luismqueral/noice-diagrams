@@ -1,0 +1,8 @@
+blockdiag {
+  "eBay Member" -> "Account Suspended" [label = "FPA notice"];
+  "Account Suspended" -> "SafeHarbor Dept" [label = "click button below"];
+  "SafeHarbor Dept" -> "Account Reinstated" [label = "protect your account"];
+  "eBay Member" [color = "lightblue"];
+  "SafeHarbor Dept" [color = "coral"];
+  "Account Suspended" [color = "lightsalmon"];
+}

@@ -1,0 +1,7 @@
+seqdiag {
+  "User" -> "Bray Sea Anglers" [label = "mail regarding site"];
+  "Bray Sea Anglers" <-- "User";
+  "Bray Sea Anglers" -> "User" [label = "reply as soon as possible"];
+  "tight lines" [label = "signature"];
+  "Bray Sea Anglers" [color = "lightgreen"];
+}

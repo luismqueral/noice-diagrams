@@ -1,0 +1,7 @@
+seqdiag {
+  "Sender" -> "tjvs@remgro.com" [label = "message"];
+  "tjvs@remgro.com" <-- "Firewall" [label = "blocked"];
+  "rule triggered" -> "spam files";
+  "helpdesk@commsco.com" [label = "business forward"];
+  "Sender" [color = "lightblue"];
+}

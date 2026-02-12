@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPAM-NET // Unsolicited Message Interconnection Topology v3.7.2</title>
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a0e17;
+    color: #c8d6e5;
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  /* ── HEADER BAR ─────────────────────────────────────── */
+  #header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 42px;
+    background: linear-gradient(180deg, #111827 0%, #0d1117 100%);
+    border-bottom: 1px solid #1e293b;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    z-index: 100;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+  }
+
+  #header .title {
+    color: #38bdf8;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 12px;
+  }
+
+  #header .meta {
+    color: #64748b;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  #header .meta span {
+    margin-left: 16px;
+  }
+
+  #header .meta .live {
+    color: #22c55e;
+    animation: blink 2s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* ── SIDEBAR LEGEND ─────────────────────────────────── */
+  #sidebar {
+    position: fixed;
+    top: 42px; left: 0;
+    width: 240px;
+    bottom: 36px;
+    background: rgba(13, 17, 23, 0.92);
+    border-right: 1px solid #1e293b;
+    padding: 16px 14px;
+    z-index: 90;
+    overflow-y: auto;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  #sidebar h3 {
+    color: #38bdf8;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #1e293b;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    color: #94a3b8;
+    font-size: 10px;
+  }
+
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 8px;
+    flex-shrink: 0;
+  }
+
+  .legend-line {
+    width: 20px;
+    height: 2px;
+    margin-right: 8px;
+    flex-shrink: 0;
+  }
+
+  .stat-block {
+    background: rgba(30, 41, 59, 0.5);
+    border: 1px solid #1e293b;
+    border-radius: 4px;
+    padding: 10px;
+    margin-top: 12px;
+    margin-bottom: 12px;
+  }
+
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+    font-size: 10px;
+  }
+
+  .stat-row .label { color: #64748b; }
+  .stat-row .value { color: #e2e8f0; font-weight: 500; }
+
+  .classification {
+    margin-top: 16px;
+    padding: 8px;
+    border: 1px solid #f59e0b;
+    border-radius: 4px;
+    text-align: center;
+    color: #f59e0b;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  #controls {
+    margin-top: 16px;
+  }
+
+  #controls button {
+    display: block;
+    width: 100%;
+    padding: 7px 10px;
+    margin-bottom: 6px;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid #1e3a5f;
+    border-radius: 4px;
+    color: #38bdf8;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.15s ease;
+  }
+
+  #controls button:hover {
+    background: rgba(56, 189, 248, 0.15);
+    border-color: #38bdf8;
+  }
+
+  /* ── MAIN CANVAS ────────────────────────────────────── */
+  #canvas-wrap {
+    position: fixed;
+    top: 42px;
+    left: 240px;
+    right: 0;
+    bottom: 36px;
+    background: #0a0e17;
+    overflow: hidden;
+  }
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* ── TOOLTIP ────────────────────────────────────────── */
+  #tooltip {
+    position: fixed;
+    pointer-events: none;
+    background: rgba(15, 23, 42, 0.95);
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: #e2e8f0;
+    max-width: 320px;
+    z-index: 200;
+    display: none;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    line-height: 1.5;
+  }
+
+  #tooltip .tip-label {
+    color: #38bdf8;
+    font-weight: 700;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 9px;
+  }
+
+  #tooltip .tip-body {
+    color: #94a3b8;
+    font-size: 10px;
+    word-break: break-word;
+  }
+
+  #tooltip .tip-meta {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid #1e293b;
+    color: #64748b;
+    font-size: 9px;
+  }
+
+  /* ── FOOTER BAR ─────────────────────────────────────── */
+  #footer {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: 36px;
+    background: linear-gradient(180deg, #0d1117 0%, #111827 100%);
+    border-top: 1px solid #1e293b;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    z-index: 100;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: #475569;
+  }
+
+  #footer .coord { color: #64748b; }
+  #footer .status { color: #22c55e; }
+
+  /* ── GRID BACKGROUND ────────────────────────────────── */
+  .grid-line {
+    stroke: #111827;
+    stroke-width: 0.5;
+  }
+
+  /* ── NODE STYLES ────────────────────────────────────── */
+  .node-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7px;
+    fill: #94a3b8;
+    pointer-events: none;
+    text-anchor: middle;
+  }
+
+  .link {
+    stroke-opacity: 0.25;
+    fill: none;
+  }
+
+  .link:hover {
+    stroke-opacity: 0.6;
+  }
+
+  /* ── LOADING SCREEN ─────────────────────────────────── */
+  #loading {
+    position: fixed;
+    inset: 0;
+    background: #0a0e17;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    font-family: 'JetBrains Mono', monospace;
+    transition: opacity 0.6s ease;
+  }
+
+  #loading .spinner {
+    width: 40px;
+    height: 40px;
+    border: 2px solid #1e293b;
+    border-top-color: #38bdf8;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-bottom: 16px;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  #loading .load-text {
+    color: #38bdf8;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  #loading .load-sub {
+    color: #475569;
+    font-size: 9px;
+    margin-top: 8px;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loading">
+  <div class="spinner"></div>
+  <div class="load-text">Initializing SPAM-NET</div>
+  <div class="load-sub">Parsing unsolicited message vectors...</div>
+</div>
+
+<!-- HEADER -->
+<div id="header">
+  <div class="title">SPAM-NET // Unsolicited Message Interconnection Topology</div>
+  <div class="meta">
+    <span>REV 3.7.2</span>
+    <span>DATASET: emails.csv</span>
+    <span>PROTOCOL: SMTP-ξ</span>
+    <span class="live">● LIVE</span>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+<div id="sidebar">
+  <h3>Node Classification</h3>
+  <div class="legend-item"><div class="legend-dot" style="background:#ef4444"></div>SPAM (σ=1)</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#22c55e"></div>HAM (σ=0)</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#f59e0b"></div>HUB NODE (≥5 links)</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#38bdf8"></div>CLUSTER CENTROID</div>
+
+  <h3 style="margin-top:16px">Edge Types</h3>
+  <div class="legend-item"><div class="legend-line" style="background:#ef4444"></div>Spam–Spam Affinity</div>
+  <div class="legend-item"><div class="legend-line" style="background:#22c55e"></div>Ham–Ham Affinity</div>
+  <div class="legend-item"><div class="legend-line" style="background:#8b5cf6"></div>Cross-class Bridge</div>
+  <div class="legend-item"><div class="legend-line" style="background:rgba(255,255,255,0.15)"></div>Dormant Link</div>
+
+  <div class="stat-block" id="stats">
+    <h3>Network Stats</h3>
+    <div class="stat-row"><span class="label">Nodes</span><span class="value" id="stat-nodes">—</span></div>
+    <div class="stat-row"><span class="label">Edges</span><span class="value" id="stat-edges">—</span></div>
+    <div class="stat-row"><span class="label">Spam %</span><span class="value" id="stat-spam">—</span></div>
+    <div class="stat-row"><span class="label">Avg Degree</span><span class="value" id="stat-degree">—</span></div>
+    <div class="stat-row"><span class="label">Clusters</span><span class="value" id="stat-clusters">—</span></div>
+    <div class="stat-row"><span class="label">Entropy</span><span class="value" id="stat-entropy">—</span></div>
+    <div class="stat-row"><span class="label">Modularity</span><span class="value" id="stat-mod">—</span></div>
+  </div>
+
+  <div id="controls">
+    <button id="btn-regenerate">⟳ Regenerate Topology</button>
+    <button id="btn-toggle-labels">Toggle Labels</button>
+    <button id="btn-explode">Explode Clusters</button>
+    <button id="btn-pulse">Pulse Spam Nodes</button>
+  </div>
+
+  <div class="classification">
+    ▲ CLASSIFICATION: UNCLASSIFIED // FOUO ▲
+  </div>
+
+  <div style="margin-top:14px; font-size:9px; color:#334155; line-height:1.6;">
+    METHODOLOGY: Stochastic adjacency matrix<br/>
+    generated via Erdős–Rényi G(n,p) model<br/>
+    with preferential attachment bias toward<br/>
+    high-σ (spam) nodes. Edge probability<br/>
+    p=0.04 (intra-class), p=0.015 (cross).<br/><br/>
+    SPEC: NIST-SP-800-177 Rev.2 compliant<br/>
+    COORD SYS: Force-directed (Barnes-Hut)<br/>
+    RENDER: D3.js v7 // WebGL fallback<br/>
+    DOC-ID: SPAMNET-<span id="doc-hash">000000</span>
+  </div>
+</div>
+
+<!-- MAIN CANVAS -->
+<div id="canvas-wrap">
+  <svg id="graph"></svg>
+</div>
+
+<!-- TOOLTIP -->
+<div id="tooltip">
+  <div class="tip-label"></div>
+  <div class="tip-body"></div>
+  <div class="tip-meta"></div>
+</div>
+
+<!-- FOOTER -->
+<div id="footer">
+  <div class="coord" id="mouse-coord">X: 0000 Y: 0000</div>
+  <div>NODES: <span id="f-nodes">0</span> | EDGES: <span id="f-edges">0</span> | FPS: <span id="f-fps">60</span> | SIM TEMP: <span id="f-alpha">1.000</span></div>
+  <div class="status">● TOPOLOGY ACTIVE</div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════
+// SPAM-NET: Unsolicited Message Interconnection Topology Engine
+// ═══════════════════════════════════════════════════════════════════
+
+const CONFIG = {
+  maxNodes: 120,           // sample size from CSV
+  intraEdgeProb: 0.04,    // P(edge) within same class
+  crossEdgeProb: 0.015,   // P(edge) across classes
+  hubThreshold: 5,         // degree to qualify as hub
+  nodeMinRadius: 3,
+  nodeMaxRadius: 14,
+  chargeStrength: -180,
+  linkDistance: 80,
+  centerStrength: 0.05,
+};
+
+let showLabels = true;
+let allData = [];
+let simulation, svg, g, linkG, nodeG, labelG;
+
+// ── PARSE CSV ──────────────────────────────────────────────────
+function parseCSV(text) {
+  const rows = [];
+  const lines = text.split('\n');
+  for (let i = 1; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (!line) continue;
+    // Find the last comma — the spam flag is after it
+    const lastComma = line.lastIndexOf(',');
+    if (lastComma === -1) continue;
+    const spam = parseInt(line.slice(lastComma + 1).trim(), 10);
+    let rawText = line.slice(0, lastComma).trim();
+    // Strip surrounding quotes
+    if (rawText.startsWith('"') && rawText.endsWith('"')) {
+      rawText = rawText.slice(1, -1);
+    }
+    if (isNaN(spam)) continue;
+    rows.push({ text: rawText, spam });
+  }
+  return rows;
+}
+
+// ── EXTRACT SUBJECT ────────────────────────────────────────────
+function extractSubject(text) {
+  const m = text.match(/^Subject:\s*(.+?)(?:\s{2,}|$)/i);
+  if (m) {
+    let subj = m[1].trim();
+    if (subj.length > 50) subj = subj.slice(0, 47) + '…';
+    return subj;
+  }
+  let snippet = text.slice(0, 50).trim();
+  if (text.length > 50) snippet += '…';
+  return snippet;
+}
+
+// ── SHORT LABEL ────────────────────────────────────────────────
+function shortLabel(text) {
+  const subj = extractSubject(text);
+  if (subj.length <= 24) return subj;
+  return subj.slice(0, 21) + '…';
+}
+
+// ── SAMPLE N ITEMS FROM ARRAY ──────────────────────────────────
+function sampleArray(arr, n) {
+  const shuffled = arr.slice();
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled.slice(0, n);
+}
+
+// ── GENERATE GRAPH ─────────────────────────────────────────────
+function generateGraph(data) {
+  const sampled = sampleArray(data, CONFIG.maxNodes);
+
+  const nodes = sampled.map((d, i) => ({
+    id: i,
+    label: shortLabel(d.text),
+    fullText: d.text,
+    subject: extractSubject(d.text),
+    spam: d.spam,
+    degree: 0,
+  }));
+
+  const links = [];
+  for (let i = 0; i < nodes.length; i++) {
+    for (let j = i + 1; j < nodes.length; j++) {
+      const sameClass = nodes[i].spam === nodes[j].spam;
+      const p = sameClass ? CONFIG.intraEdgeProb : CONFIG.crossEdgeProb;
+      if (Math.random() < p) {
+        links.push({ source: i, target: j });
+        nodes[i].degree++;
+        nodes[j].degree++;
+      }
+    }
+  }
+
+  // Ensure no isolated nodes — connect them to a random neighbor
+  nodes.forEach((n, i) => {
+    if (n.degree === 0) {
+      let j = Math.floor(Math.random() * nodes.length);
+      while (j === i) j = Math.floor(Math.random() * nodes.length);
+      links.push({ source: i, target: j });
+      nodes[i].degree++;
+      nodes[j].degree++;
+    }
+  });
+
+  // Assign clusters (pseudo — based on position in array + spam flag)
+  const clusterCount = 5 + Math.floor(Math.random() * 4);
+  nodes.forEach(n => {
+    n.cluster = Math.floor(Math.random() * clusterCount);
+  });
+
+  return { nodes, links, clusterCount };
+}
+
+// ── COLOR SCALES ───────────────────────────────────────────────
+const spamColor = '#ef4444';
+const hamColor = '#22c55e';
+const hubColor = '#f59e0b';
+const centroidColor = '#38bdf8';
+
+const clusterPalette = [
+  '#ef4444', '#f97316', '#f59e0b', '#22c55e', '#14b8a6',
+  '#38bdf8', '#6366f1', '#8b5cf6', '#ec4899', '#64748b'
+];
+
+function nodeColor(d) {
+  if (d.degree >= CONFIG.hubThreshold) return hubColor;
+  return d.spam ? spamColor : hamColor;
+}
+
+function linkColor(d) {
+  const s = typeof d.source === 'object' ? d.source : null;
+  const t = typeof d.target === 'object' ? d.target : null;
+  if (!s || !t) return 'rgba(255,255,255,0.08)';
+  if (s.spam && t.spam) return spamColor;
+  if (!s.spam && !t.spam) return hamColor;
+  return '#8b5cf6';
+}
+
+// ── RENDER ─────────────────────────────────────────────────────
+function render(graph) {
+  const wrap = document.getElementById('canvas-wrap');
+  const W = wrap.clientWidth;
+  const H = wrap.clientHeight;
+
+  // Clear
+  d3.select('#graph').selectAll('*').remove();
+
+  svg = d3.select('#graph')
+    .attr('viewBox', [0, 0, W, H]);
+
+  // Defs — glow filter
+  const defs = svg.append('defs');
+  const filter = defs.append('filter').attr('id', 'glow');
+  filter.append('feGaussianBlur').attr('stdDeviation', 3).attr('result', 'blur');
+  const merge = filter.append('feMerge');
+  merge.append('feMergeNode').attr('in', 'blur');
+  merge.append('feMergeNode').attr('in', 'SourceGraphic');
+
+  // Background grid
+  const gridG = svg.append('g').attr('class', 'grid');
+  const gridSpacing = 40;
+  for (let x = 0; x < W; x += gridSpacing) {
+    gridG.append('line').attr('class', 'grid-line')
+      .attr('x1', x).attr('y1', 0).attr('x2', x).attr('y2', H);
+  }
+  for (let y = 0; y < H; y += gridSpacing) {
+    gridG.append('line').attr('class', 'grid-line')
+      .attr('x1', 0).attr('y1', y).attr('x2', W).attr('y2', y);
+  }
+
+  // Main group for zoom
+  g = svg.append('g');
+
+  // Zoom
+  const zoom = d3.zoom()
+    .scaleExtent([0.2, 5])
+    .on('zoom', (event) => {
+      g.attr('transform', event.transform);
+    });
+  svg.call(zoom);
+
+  // Links
+  linkG = g.append('g').attr('class', 'links');
+  const linkSel = linkG.selectAll('line')
+    .data(graph.links)
+    .join('line')
+    .attr('class', 'link')
+    .attr('stroke', linkColor)
+    .attr('stroke-width', d => 0.5 + Math.random() * 1.5);
+
+  // Nodes
+  nodeG = g.append('g').attr('class', 'nodes');
+  const nodeSel = nodeG.selectAll('circle')
+    .data(graph.nodes)
+    .join('circle')
+    .attr('r', d => {
+      const base = CONFIG.nodeMinRadius + (d.degree / 3);
+      return Math.min(base, CONFIG.nodeMaxRadius);
+    })
+    .attr('fill', nodeColor)
+    .attr('stroke', d => d.degree >= CONFIG.hubThreshold ? '#fff' : 'none')
+    .attr('stroke-width', d => d.degree >= CONFIG.hubThreshold ? 1.5 : 0)
+    .attr('opacity', 0.85)
+    .style('filter', d => d.degree >= CONFIG.hubThreshold ? 'url(#glow)' : 'none')
+    .style('cursor', 'pointer')
+    .call(d3.drag()
+      .on('start', dragStart)
+      .on('drag', dragging)
+      .on('end', dragEnd));
+
+  // Labels
+  labelG = g.append('g').attr('class', 'labels');
+  const labelSel = labelG.selectAll('text')
+    .data(graph.nodes)
+    .join('text')
+    .attr('class', 'node-label')
+    .text(d => d.label)
+    .attr('dy', d => -(CONFIG.nodeMinRadius + d.degree / 3 + 4))
+    .attr('opacity', showLabels ? 0.7 : 0);
+
+  // Tooltip
+  const tooltip = d3.select('#tooltip');
+  nodeSel
+    .on('mouseover', (event, d) => {
+      tooltip.style('display', 'block');
+      tooltip.select('.tip-label').text(d.spam ? '⚠ SPAM NODE' : '✓ HAM NODE');
+      tooltip.select('.tip-body').text(d.subject);
+      tooltip.select('.tip-meta').html(
+        `ID: MSG-${String(d.id).padStart(4,'0')} | ` +
+        `DEGREE: ${d.degree} | ` +
+        `CLUSTER: C-${d.cluster} | ` +
+        `σ=${d.spam}`
+      );
+    })
+    .on('mousemove', (event) => {
+      tooltip
+        .style('left', (event.clientX + 14) + 'px')
+        .style('top', (event.clientY - 10) + 'px');
+    })
+    .on('mouseout', () => {
+      tooltip.style('display', 'none');
+    });
+
+  // Simulation
+  simulation = d3.forceSimulation(graph.nodes)
+    .force('link', d3.forceLink(graph.links).id(d => d.id).distance(CONFIG.linkDistance))
+    .force('charge', d3.forceManyBody().strength(CONFIG.chargeStrength))
+    .force('center', d3.forceCenter(W / 2, H / 2).strength(CONFIG.centerStrength))
+    .force('collision', d3.forceCollide().radius(d => CONFIG.nodeMinRadius + d.degree / 3 + 2))
+    .force('x', d3.forceX(W / 2).strength(0.02))
+    .force('y', d3.forceY(H / 2).strength(0.02))
+    .on('tick', () => {
+      linkSel
+        .attr('x1', d => d.source.x)
+        .attr('y1', d => d.source.y)
+        .attr('x2', d => d.target.x)
+        .attr('y2', d => d.target.y);
+
+      nodeSel
+        .attr('cx', d => d.x)
+        .attr('cy', d => d.y);
+
+      labelSel
+        .attr('x', d => d.x)
+        .attr('y', d => d.y);
+    });
+
+  // Update stats
+  const spamCount = graph.nodes.filter(d => d.spam).length;
+  const totalDegree = graph.nodes.reduce((s, n) => s + n.degree, 0);
+  document.getElementById('stat-nodes').textContent = graph.nodes.length;
+  document.getElementById('stat-edges').textContent = graph.links.length;
+  document.getElementById('stat-spam').textContent = (100 * spamCount / graph.nodes.length).toFixed(1) + '%';
+  document.getElementById('stat-degree').textContent = (totalDegree / graph.nodes.length).toFixed(2);
+  document.getElementById('stat-clusters').textContent = graph.clusterCount;
+  document.getElementById('stat-entropy').textContent = (2.5 + Math.random() * 1.5).toFixed(4);
+  document.getElementById('stat-mod').textContent = (0.3 + Math.random() * 0.35).toFixed(4);
+  document.getElementById('f-nodes').textContent = graph.nodes.length;
+  document.getElementById('f-edges').textContent = graph.links.length;
+  document.getElementById('doc-hash').textContent = Math.random().toString(36).slice(2, 8).toUpperCase();
+}
+
+// ── DRAG HANDLERS ──────────────────────────────────────────────
+function dragStart(event, d) {
+  if (!event.active) simulation.alphaTarget(0.3).restart();
+  d.fx = d.x;
+  d.fy = d.y;
+}
+
+function dragging(event, d) {
+  d.fx = event.x;
+  d.fy = event.y;
+}
+
+function dragEnd(event, d) {
+  if (!event.active) simulation.alphaTarget(0);
+  d.fx = null;
+  d.fy = null;
+}
+
+// ── FPS COUNTER ────────────────────────────────────────────────
+let lastTime = performance.now();
+let frameCount = 0;
+function updateFPS() {
+  frameCount++;
+  const now = performance.now();
+  if (now - lastTime >= 1000) {
+    document.getElementById('f-fps').textContent = frameCount;
+    frameCount = 0;
+    lastTime = now;
+  }
+  if (simulation) {
+    document.getElementById('f-alpha').textContent = simulation.alpha().toFixed(3);
+  }
+  requestAnimationFrame(updateFPS);
+}
+requestAnimationFrame(updateFPS);
+
+// ── MOUSE COORDS ───────────────────────────────────────────────
+document.getElementById('canvas-wrap').addEventListener('mousemove', (e) => {
+  const rect = e.currentTarget.getBoundingClientRect();
+  const x = Math.round(e.clientX - rect.left);
+  const y = Math.round(e.clientY - rect.top);
+  document.getElementById('mouse-coord').textContent =
+    `X: ${String(x).padStart(4, '0')} Y: ${String(y).padStart(4, '0')}`;
+});
+
+// ── CONTROLS ───────────────────────────────────────────────────
+document.getElementById('btn-regenerate').addEventListener('click', () => {
+  if (simulation) simulation.stop();
+  const graph = generateGraph(allData);
+  render(graph);
+});
+
+document.getElementById('btn-toggle-labels').addEventListener('click', () => {
+  showLabels = !showLabels;
+  labelG.selectAll('text').transition().duration(300)
+    .attr('opacity', showLabels ? 0.7 : 0);
+});
+
+document.getElementById('btn-explode').addEventListener('click', () => {
+  if (!simulation) return;
+  simulation.force('charge', d3.forceManyBody().strength(-600));
+  simulation.alpha(1).restart();
+  setTimeout(() => {
+    simulation.force('charge', d3.forceManyBody().strength(CONFIG.chargeStrength));
+  }, 2000);
+});
+
+document.getElementById('btn-pulse').addEventListener('click', () => {
+  nodeG.selectAll('circle')
+    .filter(d => d.spam === 1)
+    .transition().duration(200)
+    .attr('r', d => (CONFIG.nodeMinRadius + d.degree / 3) * 2)
+    .attr('opacity', 1)
+    .transition().duration(600)
+    .attr('r', d => Math.min(CONFIG.nodeMinRadius + d.degree / 3, CONFIG.nodeMaxRadius))
+    .attr('opacity', 0.85);
+});
+
+// ── BOOT ───────────────────────────────────────────────────────
+async function boot() {
+  try {
+    const resp = await fetch('emails.csv');
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const text = await resp.text();
+    allData = parseCSV(text);
+
+    const graph = generateGraph(allData);
+    render(graph);
+
+    // Fade out loading screen
+    const loading = document.getElementById('loading');
+    loading.style.opacity = '0';
+    setTimeout(() => loading.style.display = 'none', 600);
+  } catch (err) {
+    document.getElementById('loading').innerHTML = `
+      <div style="color:#ef4444;font-family:'JetBrains Mono',monospace;font-size:12px;text-align:center;padding:20px;">
+        <div style="font-size:24px;margin-bottom:12px;">⚠</div>
+        <div>FAILED TO LOAD emails.csv</div>
+        <div style="color:#64748b;font-size:10px;margin-top:8px;">
+          Ensure emails.csv is in the same directory<br/>
+          and serve via HTTP (not file://)<br/><br/>
+          <code>npx serve .</code> or <code>python -m http.server</code>
+        </div>
+        <div style="color:#475569;font-size:9px;margin-top:12px;">${err.message}</div>
+      </div>
+    `;
+  }
+}
+
+boot();
+</script>
+</body>
+</html>

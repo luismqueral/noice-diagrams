@@ -1,0 +1,19 @@
+@startuml
+!theme plain
+skinparam backgroundColor transparent
+skinparam defaultFontSize 14
+
+title URGENT SAFEHARBOR DEPARTMENT WARNING\nACCOUNT SECURITY PROTOCOL v2.1
+
+participant "Multiple\nComputers" as M
+participant "eBay Account" as E
+participant "SafeHarbor\nDepartment" as S
+participant "Customer Service" as C
+
+M -> E : different computers have logged in
+E -> C : multiple password failures present
+C -> S : employee did not manage to reach you
+S -> E : account temporary suspended
+E --> M : confirm identity to regain full privileges
+note right of S : Regards SafeHarbor Department\neBay Inc.
+@enduml

@@ -1,0 +1,8 @@
+blockdiag {
+  "Toners 2 Go" -> "epson canon hp xerox";
+  "27.99" -> "9.95" [label = "epson inkjet"];
+  "88.99" -> "41.75" [label = "hp laserjet"];
+  "1992" -> "rapid response";
+  "100 percent compatible" -> "exceed specifications";
+  "Toners 2 Go" [color = "wheat"];
+}

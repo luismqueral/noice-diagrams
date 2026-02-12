@@ -1,0 +1,19 @@
+%%{init: {"er": {"fontSize": 16}}}%%
+erDiagram
+    REFINANCING {
+        string congrats_on_your_approval
+        string we_tried_to_contact_you_last_week
+        string pre_approved
+    }
+    RESULTS {
+        string account_id_220_063
+        string negotiable_amount_149794_to_686214
+        string rate_3_46_to_5_26_percent
+    }
+    BROKER {
+        string socorro_magee_senior_acc
+        string fill_out_quick_form
+        string broker_contact_as_soon_as_possible
+    }
+    REFINANCING ||--|| RESULTS : here are
+    RESULTS }o--o{ BROKER : regards

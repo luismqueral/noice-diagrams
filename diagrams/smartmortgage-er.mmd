@@ -1,0 +1,18 @@
+%%{init: {"er": {"fontSize": 16}}}%%
+erDiagram
+    SMARTMORTGAGEUSA {
+        string handy_interest_calculator
+        string current_rate_availability_data
+        string without_personal_or_private_information
+    }
+    MEDIAGROUP {
+        string sent_to_you_by
+        string attn_smartmortgageusa
+        string p_o_box_78361_san_francisco
+    }
+    EXCLUSION {
+        string if_you_wish_to_exclude
+        string future_sm_usa_items
+    }
+    SMARTMORTGAGEUSA ||--o{ MEDIAGROUP : offer up
+    MEDIAGROUP }o--|| EXCLUSION : please use

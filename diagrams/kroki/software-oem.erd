@@ -1,0 +1,20 @@
+[Software]
+*id
+name
+price
+format
+
+[Vendor]
+*id
+norton
+adobe
+corel
+macromedia
+
+[Customer]
+*id
+email
+native_language
+
+Software *--* Vendor
+Customer *--* Software

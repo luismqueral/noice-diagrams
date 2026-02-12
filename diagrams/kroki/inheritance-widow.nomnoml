@@ -1,0 +1,5 @@
+[Widow|4.5 million; 20 percent offer]
+[Security Company|deposited amount]
+[Lawyer|beneficiary application]
+[Widow]-:>[Security Company]
+[Widow]-:>[Lawyer]

@@ -1,0 +1,6 @@
+node_modules/
+.DS_Store
+*.log
+
+# large dataset files (use Git LFS or download separately)
+cfpb_complaints_sample.csv

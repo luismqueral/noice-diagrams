@@ -1,0 +1,7 @@
+blockdiag {
+  "Seekercenter" -> "500000 search engines" [label = "submit"];
+  "Seekercenter" -> "directories" [label = "low cost"];
+  "website" -> "maximum exposure";
+  "surfbuddies.net" -> "not listed";
+  "Seekercenter" [color = "lightblue"];
+}

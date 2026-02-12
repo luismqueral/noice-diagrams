@@ -1,0 +1,34 @@
+%%{init: {"flowchart": {"fontSize": 18}}}%%
+graph TB
+    subgraph what["the offer"]
+        A["a la carte research recruits"]
+        B["focus groups across the country"]
+        C["easy way to make extra money"]
+        D["couple of hours of your time"]
+    end
+
+    subgraph assurance["what you get"]
+        E["no sales presentation"]
+        F["you will not be asked to buy anything"]
+        G["we actually pay you for those opinions"]
+        H["strictest of confidence"]
+    end
+
+    subgraph join["john mooney"]
+        I["register at alacarteresearch dot com"]
+        J["click to fill out the registration form"]
+    end
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+    I --> J
+
+    G -.-> D
+    B --> I
+    H --> E

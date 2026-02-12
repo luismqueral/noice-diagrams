@@ -1,0 +1,7 @@
+seqdiag {
+  "HQ Management S.A." -> "Recipient" [label = "part time job ref 375"];
+  "Recipient" -> "bank account" [label = "or open new"];
+  "couple hours daily" -> "no initial investment";
+  "Recipient" -> "register website" [label = "vacancies"];
+  "msg-id uooirdym" [label = "do not reply"];
+}

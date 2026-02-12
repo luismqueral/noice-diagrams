@@ -1,0 +1,8 @@
+blockdiag {
+  "Investigator Software" -> "find out anything" [label = "anyone"];
+  "friends family enemies" -> "employees boss";
+  "400 research resources" -> "court records FBI file";
+  "license plates" -> "unlisted phone";
+  "cloak email" -> "true address";
+  "Investigator Software" [color = "wheat"];
+}

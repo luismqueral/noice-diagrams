@@ -1,0 +1,20 @@
+[Pharmacy]
+*id
+name
+worldwide_shipping
+total_confidentiality
+over_5_million_customers
+
+[Medication]
+*id
+name
+best_prices
++vendor_id
+
+[Customer]
+*id
+email
+country
+
+Pharmacy *--* Medication
+Pharmacy *--* Customer

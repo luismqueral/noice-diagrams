@@ -1,0 +1,12 @@
+%%{init: {"flowchart": {"fontSize": 12}}}%%
+graph TB
+    subgraph simulating["simulating power prices in var"]
+        A["clustering for power"]
+        B["clustering based on historical prices"]
+        C["geographical clustering"]
+        D["flexibility in choosing core curves"]
+    end
+    subgraph jump["jump diffusion process"]
+        E["jump diffusion process"]
+    end
+    A --> B --> C --> D --> E

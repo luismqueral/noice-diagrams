@@ -1,0 +1,19 @@
+[ReliaQuote]
+*id
+term
+coverage_amount
+monthly_premium
+
+[Applicant]
+*id
+age
+gender
+nicotine_status
+
+[Policy]
+*id
++applicant_id
+effective_date
+
+Applicant *--1 Policy
+ReliaQuote *--* Policy

@@ -1,0 +1,7 @@
+seqdiag {
+  "Lasalle Bank" -> "Member" [label = "account alert"];
+  "Member" -> "verification process" [label = "click link"];
+  "72 hours" -> "investigation";
+  "24.123.125.75" -> "rrcs-central-biz-rr.com";
+  "800-285-6609" [label = "contact"];
+}

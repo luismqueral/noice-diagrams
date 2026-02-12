@@ -1,0 +1,34 @@
+%%{init: {"flowchart": {"fontSize": 16}}}%%
+graph TB
+    subgraph market["the opportunity"]
+        A["two and a half million weddings"]
+        B["seventy billion dollars spent last year"]
+        C["more opportunities than ever before"]
+    end
+
+    subgraph service["what we offer"]
+        D["a touch of class wedding consulting"]
+        E["wedding consulting is not wedding planning"]
+        F["coordinating stationary favors gifts personalized websites"]
+        G["end to end support training administration sales"]
+    end
+
+    subgraph contact["get started"]
+        H["nicole wilder president"]
+        I["atocweddings dot com"]
+        J["800 870 0029 ext 5101"]
+    end
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+    I --> J
+
+    D --> A
+    F -.-> C
+    C -.-> G

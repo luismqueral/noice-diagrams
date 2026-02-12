@@ -1,0 +1,27 @@
+%%{init: {"flowchart": {"fontSize": 16}}}%%
+graph LR
+    subgraph failure["mlm does not work"]
+        A["multi level marketing is a huge mistake"]
+        B["mlm has failed for the past 50 years"]
+        C["cost hundreds of thousands their friends fortunes and sacred honor"]
+        D["mlm is fatally flawed"]
+    end
+
+    subgraph escape["the alternative"]
+        E["there is an alternative that works"]
+        F["works big"]
+        G["type send info in the subject box"]
+        H["siddhi cordially"]
+    end
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+
+    E -.-> A
+    C -.-> F
+    H -.-> D

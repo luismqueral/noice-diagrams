@@ -1,0 +1,10 @@
+%%{init: {"stateDiagram": {"fontSize": 12}}}%%
+stateDiagram-v2
+    [*] --> stinson
+    stinson --> add: eol wti market maker simulation
+    add --> total: i add the total p l
+    total --> rollover: due to contract rollover
+    rollover --> large: when number of trades is large
+    large --> spread: spread is not too small
+    spread --> money: model prints a lot of money
+    money --> [*]

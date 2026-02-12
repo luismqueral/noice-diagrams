@@ -1,0 +1,8 @@
+blockdiag {
+  "Edic-Mini Model A" -> "smallest size" -> "1120 min record";
+  "Edic-Mini Model B" -> "70 hours battery" -> "metal case";
+  "Edic-Mini Model C" -> "8960 min" -> "149 hours";
+  "telesystems" -> "digital voice recorders";
+  "16 mbyte to 1gbyte" -> "data storage";
+  "Edic-Mini Model A" [color = "lightblue"];
+}

@@ -1,0 +1,10 @@
+digraph spur {
+  rankdir=TB;
+  node [shape=box, style=rounded];
+  "Spur-M" -> "homemade erotic films" [label="money shot"];
+  "Spur-M" -> "sperm motility" [label="improved"];
+  "Spur-M" -> "morphology" [label="fertility blend"];
+  "sperm motility" -> "girlfriend now pregnant";
+  "homemade erotic films" -> "veteran porn stars jealous";
+  "Spur-M" [fillcolor=wheat, style="rounded,filled"];
+}

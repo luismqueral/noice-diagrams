@@ -1,0 +1,18 @@
+%%{init: {"er": {"fontSize": 14}}}%%
+erDiagram
+    PROFESSOR_DUFFIE {
+        string darrel_duffie
+        string miramonte_avenue_palo_alto
+        string may_8_2000
+    }
+    ENRON_STORAGE {
+        string sam_documentation
+        string c_code_main_routines
+        string excel_spreadsheet
+    }
+    REVIEW {
+        string enclosed_with_email
+        string storage_analysis_model
+    }
+    PROFESSOR_DUFFIE ||--o| ENRON_STORAGE : audit
+    ENRON_STORAGE }o--|| REVIEW : for_review

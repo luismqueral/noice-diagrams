@@ -1,0 +1,10 @@
+%%{init: {"sequence": {"fontSize": 18}}}%%
+sequenceDiagram
+    participant qmail_send
+    participant stl7_startlogic
+    participant vdeliver
+
+    qmail_send->>stl7_startlogic: i wasn't able to deliver your message
+    stl7_startlogic->>vdeliver: permanent error i've given up
+    vdeliver->>qmail_send: invalid or unknown virtual user info
+    Note over qmail_send,vdeliver: squirrelmail projecthoneypot barry castillo

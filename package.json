@@ -1,0 +1,19 @@
+{
+  "name": "noice-diagrams",
+  "version": "1.0.0",
+  "description": "Absurd diagrams from absurd source material",
+  "scripts": {
+    "render": "node scripts/render-diagrams.js",
+    "render:png": "node scripts/render-diagrams.js png",
+    "render:svg": "node scripts/render-diagrams.js svg",
+    "render:white": "node scripts/render-diagrams.js png --white",
+    "render:plantuml": "node scripts/render-plantuml.js",
+    "render:kroki": "node scripts/render-kroki.js",
+    "render:kroki:svg": "node scripts/render-kroki.js --svg",
+    "render:graphviz": "node scripts/render-graphviz.js"
+  },
+  "devDependencies": {
+    "@mermaid-js/mermaid-cli": "^11.3.0",
+    "plantuml-encoder": "^1.4.0"
+  }
+}

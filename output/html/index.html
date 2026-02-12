@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOICE DIAGRAMS — DATA VISUALIZATION INDEX</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0a0e17;
+    color: #c8d6e5;
+    font-family: 'IBM Plex Sans', sans-serif;
+    padding: 48px;
+    min-height: 100vh;
+  }
+  h1 {
+    font-family: 'JetBrains Mono', monospace;
+    color: #38bdf8;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .subtitle {
+    color: #64748b;
+    font-size: 12px;
+    margin-bottom: 32px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: rgba(13, 17, 23, 0.9);
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 20px;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: #38bdf8; }
+  .card a {
+    color: inherit;
+    text-decoration: none;
+    display: block;
+  }
+  .card .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: #64748b;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .card .title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #e2e8f0;
+    margin-bottom: 6px;
+  }
+  .card .desc {
+    font-size: 12px;
+    color: #94a3b8;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+<h1>NOICE DIAGRAMS</h1>
+<p class="subtitle">Data visualization index — institutional aesthetic, absurd content</p>
+
+<div class="grid">
+  <div class="card">
+    <a href="spam-network-topology.html">
+      <div class="label">D3 Force-Directed</div>
+      <div class="title">SPAM-NET Topology</div>
+      <div class="desc">Node-link interconnection matrix with regenerate, explode, pulse controls. Loads emails.csv.</div>
+    </a>
+  </div>
+  <div class="card">
+    <a href="spam-sankey-dashboard.html">
+      <div class="label">D3 Sankey</div>
+      <div class="title">Flow Allocation Matrix</div>
+      <div class="desc">Nigerian Prince → Wire Transfer → Inbox. Homeland Security Investments framing.</div>
+    </a>
+  </div>
+  <div class="card">
+    <a href="spam-chord-matrix.html">
+      <div class="label">D3 Chord</div>
+      <div class="title">Inter-Actor Relationship</div>
+      <div class="desc">Mr. Reza Abdulla, SafeHarbor, Cialis, Lottery Spain—relationship topology.</div>
+    </a>
+  </div>
+  <div class="card">
+    <a href="spam-kpi-executive.html">
+      <div class="label">Plotly</div>
+      <div class="title">Executive Dashboard</div>
+      <div class="desc">Erectile Dysfunction Market Share, Nigerian Prince Wire Transfers, Account Suspension KPIs.</div>
+    </a>
+  </div>
+  <div class="card">
+    <a href="spam-word-cloud.html">
+      <div class="label">D3</div>
+      <div class="title">Lexical Frequency Matrix</div>
+      <div class="desc">TF-IDF normalized term extraction: viagra, nigeria, million, safeharbor, homeland...</div>
+    </a>
+  </div>
+</div>
+</body>
+</html>

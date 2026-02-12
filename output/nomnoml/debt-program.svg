@@ -1,0 +1,78 @@
+<svg version="1.1" baseProfile="full" width="349.0" height="256.0" viewBox="0 0 349 256" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >[Debt Termination|harassing stopped; millions legally]
+	[Creditor|letters; calls]
+	[Elimination Program|creditors off back]
+	[Debt Termination]-:&gt;[Creditor]
+	[Debt Termination]-:&gt;[Elimination Program]</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="normal" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="transparent">
+				<rect x="0.0" y="0.0" height="256.0" width="349.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#eee8d5" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<path d="M67.3 80.0 L39.5 100 L39.5 106.66666666666667 L39.5 106.7 " fill="none"></path>
+					<path d="M34.2 106.7 L39.5 106.7 L44.8 106.7 L39.5 120.0 Z"></path>
+					<path d="M178.3 80.0 L206 100 L206 114.66666666666667 L206.0 114.7 " fill="none"></path>
+					<path d="M200.7 114.7 L206.0 114.7 L211.3 114.7 L206.0 128.0 Z"></path>
+					<g data-name="Debt Termination">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Debt Termination">
+							<rect x="41.3" y="0.0" height="80.0" width="163.0" data-name="Debt Termination"></rect>
+							<path d="M41.3 32.0 L204.3 32.0" fill="none" data-name="Debt Termination"></path>
+						</g>
+						<g transform="translate(41.25, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Debt Termination" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Debt Termination" data-compartment="0">
+								<text x="73.5" y="14.1" stroke="none" text-anchor="middle" data-name="Debt Termination" data-compartment="0">Debt Termination</text>
+								
+							</g>
+						</g>
+						<g transform="translate(41.25, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Debt Termination" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Debt Termination" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="Debt Termination" data-compartment="1">harassing stopped</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="Debt Termination" data-compartment="1">millions legally</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="Creditor">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Creditor">
+							<rect x="0.0" y="120.0" height="80.0" width="79.0" data-name="Creditor"></rect>
+							<path d="M0.0 152.0 L79.0 152.0" fill="none" data-name="Creditor"></path>
+						</g>
+						<g transform="translate(0, 120)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Creditor" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Creditor" data-compartment="0">
+								<text x="31.5" y="14.1" stroke="none" text-anchor="middle" data-name="Creditor" data-compartment="0">Creditor</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 152)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Creditor" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Creditor" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="Creditor" data-compartment="1">letters</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="Creditor" data-compartment="1">calls</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="Elimination Program">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Elimination Program">
+							<rect x="119.0" y="128.0" height="64.0" width="174.0" data-name="Elimination Program"></rect>
+							<path d="M119.0 160.0 L293.0 160.0" fill="none" data-name="Elimination Program"></path>
+						</g>
+						<g transform="translate(119, 128)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Elimination Program" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Elimination Program" data-compartment="0">
+								<text x="79.0" y="14.1" stroke="none" text-anchor="middle" data-name="Elimination Program" data-compartment="0">Elimination Program</text>
+								
+							</g>
+						</g>
+						<g transform="translate(119, 160)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Elimination Program" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Elimination Program" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="Elimination Program" data-compartment="1">creditors off back</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

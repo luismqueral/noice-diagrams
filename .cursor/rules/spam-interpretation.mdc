@@ -1,0 +1,40 @@
+---
+description: Strategies for translating spam dataset content into diagram concepts
+alwaysApply: true
+---
+
+# Spam Data Interpretation
+
+The source material is `emails.csv` — a spam/ham corpus with `text` and `spam` (0/1) columns. This rule outlines how to mine the dataset and pair content with visual forms.
+
+## Randomness Over Interpretation
+
+Don't overthink the mapping between spam content and diagram type. The humor and visual interest come from *unexpected collisions* — a pharmaceutical spam email rendered as a git graph, a lottery notification as an ER diagram, a phishing attempt as a user journey. The less logical the pairing, the better.
+
+- **Don't force a narrative lens** — avoid framing every email through "corporate strategy" or "military operations" or any other interpretive framework
+- **Let the diagram type be arbitrary** — pick types the project hasn't used recently, or roll the dice; the mismatch between content and form is the point
+- **Resist the urge to make it make sense** — if you find yourself writing a phishing email as a sequence diagram because "it maps naturally to a sequence," that's the wrong instinct; try a pie chart instead
+
+## Mining Strategies
+
+- **Subject lines are gold** — they're compressed, desperate, often unintentionally poetic; use them as diagram titles verbatim
+- **Named entities create nodes** — sender names, bank names, cities, dollar amounts become elements in the diagram
+- **Broken language is a feature** — misspellings, odd grammar, and formatting artifacts should be preserved in labels; they add authenticity and humor
+- **Ham emails provide contrast** — legitimate emails mixed in create juxtaposition; use them alongside spam in composite diagrams
+- **Cross-email connections** — link multiple unrelated emails into a single diagram; treat them as parts of the same system without explaining why
+- **Sample broadly** — don't always pull from the first 100 rows; explore the full dataset
+
+## Avoiding Repetition
+
+Before building a new diagram:
+- Check which diagram types have been overused recently — vary the topology across batches
+- Consider combining 2-3 emails into a single composite diagram
+- If you've done three flowcharts in a row, the next one should be a state diagram, a pie chart, a mindmap — anything else
+
+## Preserving Voice
+
+Labels, titles, and annotations must use actual language from `emails.csv`. Invented text is acceptable only for structural framing elements (subgraph titles, legend entries, classification stamps). The absurdity comes from real content meeting a format it was never meant for — not from making things up.
+
+## 4:3 Aspect Ratio Check
+
+Every diagram must render well in a 4:3 frame (3200×2400px). After writing the Mermaid source, mentally check: will this be wider than it is tall in a way that wastes vertical space? Will it collapse into a narrow column? Restructure if needed — change flow direction, rebalance subgroups, adjust node count.

@@ -1,0 +1,84 @@
+<svg version="1.1" baseProfile="full" width="288.0" height="338.0" viewBox="0 0 288 338" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >[Easy Email Searcher|100000 addresses; 1 hour; 5500 verify per min; 512 threads]
+	[Mail Server|reconnect; resume]
+	[Windows|95; 98; ME; 2000; NT]
+	[Easy Email Searcher]-:&gt;[Mail Server]
+	[Easy Email Searcher]-:&gt;[Windows]</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="normal" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="transparent">
+				<rect x="0.0" y="0.0" height="338.0" width="288.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#eee8d5" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<path d="M70.3 113.0 L52.5 133 L52.5 164.16666666666666 L52.5 164.2 " fill="none"></path>
+					<path d="M47.2 164.2 L52.5 164.2 L57.8 164.2 L52.5 177.5 Z"></path>
+					<path d="M170.7 113.0 L188.5 133 L188.5 139.66666666666666 L188.5 139.7 " fill="none"></path>
+					<path d="M183.2 139.7 L188.5 139.7 L193.8 139.7 L188.5 153.0 Z"></path>
+					<g data-name="Easy Email Searcher">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Easy Email Searcher">
+							<rect x="30.5" y="0.0" height="113.0" width="180.0" data-name="Easy Email Searcher"></rect>
+							<path d="M30.5 32.0 L210.5 32.0" fill="none" data-name="Easy Email Searcher"></path>
+						</g>
+						<g transform="translate(30.5, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Easy Email Searcher" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Easy Email Searcher" data-compartment="0">
+								<text x="82.0" y="14.1" stroke="none" text-anchor="middle" data-name="Easy Email Searcher" data-compartment="0">Easy Email Searcher</text>
+								
+							</g>
+						</g>
+						<g transform="translate(30.5, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Easy Email Searcher" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Easy Email Searcher" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="Easy Email Searcher" data-compartment="1">100000 addresses</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="Easy Email Searcher" data-compartment="1">1 hour</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="Easy Email Searcher" data-compartment="1">5500 verify per min</text>
+								<text x="0.0" y="62.7" stroke="none" data-name="Easy Email Searcher" data-compartment="1">512 threads</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="Mail Server">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Mail Server">
+							<rect x="0.0" y="177.5" height="80.0" width="105.0" data-name="Mail Server"></rect>
+							<path d="M0.0 209.5 L105.0 209.5" fill="none" data-name="Mail Server"></path>
+						</g>
+						<g transform="translate(0, 177.5)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Mail Server" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Mail Server" data-compartment="0">
+								<text x="44.5" y="14.1" stroke="none" text-anchor="middle" data-name="Mail Server" data-compartment="0">Mail Server</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 209.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Mail Server" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Mail Server" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="Mail Server" data-compartment="1">reconnect</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="Mail Server" data-compartment="1">resume</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="Windows">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Windows">
+							<rect x="145.0" y="153.0" height="129.0" width="87.0" data-name="Windows"></rect>
+							<path d="M145.0 185.0 L232.0 185.0" fill="none" data-name="Windows"></path>
+						</g>
+						<g transform="translate(145, 153)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Windows" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Windows" data-compartment="0">
+								<text x="35.5" y="14.1" stroke="none" text-anchor="middle" data-name="Windows" data-compartment="0">Windows</text>
+								
+							</g>
+						</g>
+						<g transform="translate(145, 185)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Windows" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Windows" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="Windows" data-compartment="1">95</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="Windows" data-compartment="1">98</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="Windows" data-compartment="1">ME</text>
+								<text x="0.0" y="62.7" stroke="none" data-name="Windows" data-compartment="1">2000</text>
+								<text x="0.0" y="78.9" stroke="none" data-name="Windows" data-compartment="1">NT</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

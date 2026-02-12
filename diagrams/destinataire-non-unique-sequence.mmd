@@ -1,0 +1,11 @@
+%%{init: {"sequence": {"fontSize": 16}}}%%
+sequenceDiagram
+    participant Sender
+    participant System
+    participant Laurent
+
+    Sender->>System: your message subject just to her
+    System->>Laurent: was not delivered to bastide dot laurent at bastide dot info
+    Laurent->>System: because destinataire non unique
+    System->>Sender: le carnet d adresses contient plusieurs entrees
+    Note over Sender,Laurent: correspondant a laurent

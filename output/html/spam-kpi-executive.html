@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EXECUTIVE DASHBOARD v7.1 — UNSOLICITED COMMS INTELLIGENCE</title>
+<script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a0e17;
+    color: #c8d6e5;
+    font-family: 'IBM Plex Sans', sans-serif;
+    min-height: 100vh;
+  }
+
+  #header {
+    height: 48px;
+    background: linear-gradient(180deg, #111827 0%, #0d1117 100%);
+    border-bottom: 1px solid #1e293b;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+  }
+
+  #header .title { color: #38bdf8; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; }
+  #header .meta { color: #64748b; font-size: 10px; }
+  #header .live { color: #22c55e; animation: blink 2s infinite; }
+
+  #dashboard {
+    padding: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .kpi-card {
+    background: rgba(13, 17, 23, 0.8);
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 20px;
+  }
+
+  .kpi-card .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: #64748b;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .kpi-card .value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #e2e8f0;
+    letter-spacing: -0.5px;
+  }
+
+  .kpi-card .delta {
+    font-size: 11px;
+    color: #22c55e;
+    margin-top: 4px;
+  }
+
+  .kpi-card .delta.down { color: #ef4444; }
+
+  .chart-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .chart-card {
+    background: rgba(13, 17, 23, 0.8);
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 20px;
+  }
+
+  .chart-card h3 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: #38bdf8;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .classification {
+    position: fixed;
+    bottom: 16px;
+    right: 24px;
+    padding: 8px 12px;
+    border: 1px solid #f59e0b;
+    border-radius: 4px;
+    color: #f59e0b;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+</style>
+</head>
+<body>
+
+<div id="header">
+  <span class="title">EXECUTIVE DASHBOARD</span>
+  <span class="meta">
+    <span class="live">● LIVE</span>
+    <span>v7.1</span>
+    <span>|</span>
+    <span>UNSOLICITED COMMS INTELLIGENCE</span>
+    <span>|</span>
+    <span id="ts"></span>
+  </span>
+</div>
+
+<div id="dashboard">
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="label">ERECTILE DYSFUNCTION MARKET SHARE</div>
+      <div class="value">34.2%</div>
+      <div class="delta">↑ 12.1% MoM</div>
+    </div>
+    <div class="kpi-card">
+      <div class="label">NIGERIAN PRINCE WIRE TRANSFERS</div>
+      <div class="value">1,247</div>
+      <div class="delta">↑ 8.3% WoW</div>
+    </div>
+    <div class="kpi-card">
+      <div class="label">LOTTERY WINNER NOTIFICATIONS</div>
+      <div class="value">892</div>
+      <div class="delta">↓ 2.1%</div>
+    </div>
+    <div class="kpi-card">
+      <div class="label">ACCOUNT SUSPENSION ALERTS</div>
+      <div class="value">2,103</div>
+      <div class="delta">↑ 23.7%</div>
+    </div>
+  </div>
+
+  <div class="chart-row">
+    <div class="chart-card">
+      <h3>HOMELAND SECURITY INVESTMENT OPPORTUNITIES — CATEGORY BREAKDOWN</h3>
+      <div id="bar-chart"></div>
+    </div>
+    <div class="chart-card">
+      <h3>CHANNEL MIX</h3>
+      <div id="pie-chart"></div>
+    </div>
+  </div>
+
+  <div class="chart-row">
+    <div class="chart-card">
+      <h3>DAILY THROUGHPUT — LAST 14 DAYS</h3>
+      <div id="line-chart"></div>
+    </div>
+    <div class="chart-card">
+      <h3>TOP SOURCE DOMAINS</h3>
+      <div id="bar-h"></div>
+    </div>
+  </div>
+</div>
+
+<div class="classification">UNCLASSIFIED // INSTITUTIONAL USE</div>
+
+<script>
+  document.getElementById('ts').textContent = new Date().toISOString().slice(0, 19) + 'Z';
+
+  const darkLayout = {
+    paper_bgcolor: 'rgba(10, 14, 23, 0)',
+    plot_bgcolor: 'rgba(10, 14, 23, 0)',
+    font: { family: 'JetBrains Mono, monospace', color: '#94a3b8', size: 11 },
+    margin: { t: 20, r: 20, b: 40, l: 50 },
+    xaxis: { gridcolor: '#1e293b', zerolinecolor: '#1e293b' },
+    yaxis: { gridcolor: '#1e293b', zerolinecolor: '#1e293b' },
+    showlegend: false
+  };
+
+  // Absurd: "Homeland Security Investment Opportunities" category breakdown
+  Plotly.newPlot('bar-chart', [{
+    x: ['Viagra/Cialis', 'Lottery Spain', 'eBay SafeHarbor', 'Bank Phishing', 'Nigeria UBN', 'HGH/Weight Loss', 'Debt Termination'],
+    y: [34, 18, 22, 28, 12, 15, 9],
+    type: 'bar',
+    marker: { color: ['#38bdf8','#22c55e','#f59e0b','#ef4444','#a78bfa','#06b6d4','#f97316'] }
+  }], { ...darkLayout, height: 280 });
+
+  // Channel mix pie
+  Plotly.newPlot('pie-chart', [{
+    values: [35, 25, 20, 12, 8],
+    labels: ['Inbox', 'Spam Folder', 'Deleted', 'Clicked', 'Bounce'],
+    type: 'pie',
+    hole: 0.5,
+    marker: { colors: ['#38bdf8','#22c55e','#64748b','#f59e0b','#ef4444'] }
+  }], { ...darkLayout, height: 280 });
+
+  // Daily throughput (fake data)
+  Plotly.newPlot('line-chart', [{
+    x: [...Array(14)].map((_, i) => new Date(Date.now() - (13-i)*86400000).toISOString().slice(5,10)),
+    y: [412, 389, 456, 423, 501, 478, 512, 445, 467, 489, 523, 498, 511, 534],
+    type: 'scatter',
+    mode: 'lines+markers',
+    line: { color: '#38bdf8', width: 2 },
+    marker: { size: 6 }
+  }], { ...darkLayout, height: 260 });
+
+  // Top source domains (absurd)
+  Plotly.newPlot('bar-h', [{
+    y: ['nigeria-gov.ng', 'viagra-direct.ru', 'lotto-madrid.es', 'safeharbor.ebay', 'bank-west.ph'],
+    x: [1247, 892, 634, 2103, 1567],
+    type: 'bar',
+    orientation: 'h',
+    marker: { color: '#38bdf8' }
+  }], { ...darkLayout, height: 260 });
+</script>
+</body>
+</html>

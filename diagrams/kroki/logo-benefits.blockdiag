@@ -1,0 +1,8 @@
+blockdiag {
+  "Creative Logo" -> "hand-made original" -> "distinctive company image";
+  "Convenience" -> "all formats" -> "content management";
+  "Promptness" -> "three business days" -> "logo drafts";
+  "Affordability" -> "no budget gaps" -> "100 percent satisfaction";
+  "Creative Logo" [color = "lightblue"];
+  "100 percent satisfaction" [color = "wheat"];
+}

@@ -1,0 +1,8 @@
+digraph debt {
+  rankdir=TB;
+  "Harassing Calls" -> "Debt Termination Program";
+  "Letters" -> "Debt Termination Program";
+  "Debt Termination Program" -> "creditors off your back";
+  "Debt Termination Program" -> "legally stopped millions";
+  "Debt Termination Program" -> "elimination program";
+}

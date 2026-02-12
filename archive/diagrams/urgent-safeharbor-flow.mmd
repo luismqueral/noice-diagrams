@@ -1,0 +1,28 @@
+%%{init: {"flowchart": {"fontSize": 18}}}%%
+graph TB
+    subgraph evidence["why we suspended you"]
+        A["different computers have logged into your ebay account"]
+        B["multiple password failures were present"]
+        C["our employee did not manage to reach you telephonically"]
+    end
+
+    subgraph consequence["your status"]
+        D["your account has been temporary suspended"]
+        E["confirm your identity to regain full privileges"]
+        F["if not completed we reserve the right to terminate"]
+    end
+
+    subgraph signoff["regards safeharbor departmentebay inc"]
+        G["regards safeharbor departmentebay inc"]
+    end
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+
+    A --> D
+    B -.-> E
+    F -.-> A

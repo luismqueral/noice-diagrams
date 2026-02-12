@@ -1,0 +1,8 @@
+digraph teach {
+  rankdir=TB;
+  "Motivated Communicator" -> "3 presentations/day";
+  "3 presentations/day" -> "400 dollars part time";
+  "20 hours/week" -> "10000 per week";
+  "Mentor" -> "1000000 annually";
+  "801-296-4140" -> "pre-recorded message";
+}

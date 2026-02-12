@@ -1,0 +1,6 @@
+seqdiag {
+  "System" -> "jochenfechtel@fetra.de" [label = "zustellstatus"];
+  "jochenfechtel@fetra.de" <-- "APW" [label = "fehlgeschlagen"];
+  "Benachrichtigung" -> "automatisch erstellt";
+  "Empfaenger" [label = "mittlung fehlgeschlagen"];
+}

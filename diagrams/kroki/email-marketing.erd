@@ -1,0 +1,17 @@
+[List]
+*id
+category
+millions_of_addresses
+
+[Campaign]
+*id
++list_id
+targeted_send
+
+[Client]
+*id
+email
+url
+
+List *--* Campaign
+Campaign *--* Client

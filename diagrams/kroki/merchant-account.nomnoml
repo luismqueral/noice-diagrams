@@ -1,0 +1,5 @@
+[Merchant Account|everyone approved; 24 hours]
+[Credit Rating|excellent; good; fair; poor]
+[Express Form|no obligation]
+[Merchant Account]-:>[Credit Rating]
+[Merchant Account]-:>[Express Form]

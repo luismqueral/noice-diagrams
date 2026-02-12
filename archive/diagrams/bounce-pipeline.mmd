@@ -1,0 +1,42 @@
+%%{init: {"flowchart": {"fontSize": 16}}}%%
+graph TB
+    subgraph threat["what we detected"]
+        A["sky online banking users"]
+        B["numerous number of failed login"]
+        C["attempt in youe sky online"]
+        D["banking account in this situation"]
+    end
+
+    subgraph action["what we did"]
+        E["we had to disable you account access"]
+        F["that means we have blocked all kind of my access"]
+        G["to unblock you account please"]
+        H["click here or follow the link"]
+    end
+
+    subgraph deadline["urgency"]
+        I["complete the verification process"]
+        J["within 24 hour to avoid permanent account closing"]
+        K["this is all about you account security"]
+        L["sincerely sky security team"]
+    end
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+    I --> J
+    J --> K
+    K --> L
+    L --> A
+
+    E -.-> B
+    J -.-> D
+    H --> A
+
+    style E fill:#eb2f06,stroke:#fff,color:#fff
+    style J fill:#eb2f06,stroke:#fff,color:#fff

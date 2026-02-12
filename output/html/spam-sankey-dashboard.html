@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPAM FLOW ALLOCATION MATRIX v4.2.1 — HOMELAND SECURITY INVESTMENTS</title>
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-sankey@0.12.3/dist/d3-sankey.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a0e17;
+    color: #c8d6e5;
+    font-family: 'IBM Plex Sans', sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  #header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 48px;
+    background: linear-gradient(180deg, #111827 0%, #0d1117 100%);
+    border-bottom: 1px solid #1e293b;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    z-index: 100;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+  }
+
+  #header .title {
+    color: #38bdf8;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  #header .meta {
+    color: #64748b;
+    font-size: 10px;
+  }
+
+  #header .meta .live { color: #22c55e; animation: blink 2s infinite; }
+
+  #sidebar {
+    position: fixed;
+    top: 48px; left: 0;
+    width: 260px;
+    bottom: 0;
+    background: rgba(13, 17, 23, 0.94);
+    border-right: 1px solid #1e293b;
+    padding: 20px 16px;
+    z-index: 90;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  #sidebar h3 {
+    color: #38bdf8;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #1e293b;
+  }
+
+  .stat-block {
+    background: rgba(30, 41, 59, 0.5);
+    border: 1px solid #1e293b;
+    border-radius: 4px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+
+  .stat-row { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 10px; }
+  .stat-row .label { color: #64748b; }
+  .stat-row .value { color: #e2e8f0; font-weight: 500; }
+
+  .classification {
+    margin-top: 16px;
+    padding: 10px;
+    border: 1px solid #f59e0b;
+    border-radius: 4px;
+    text-align: center;
+    color: #f59e0b;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  #main {
+    margin-left: 260px;
+    margin-top: 48px;
+    padding: 24px;
+    min-height: calc(100vh - 48px);
+  }
+
+  #chart-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: #64748b;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+
+  #chart-subtitle {
+    font-size: 18px;
+    color: #e2e8f0;
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+
+  #sankey {
+    background: rgba(13, 17, 23, 0.6);
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 20px;
+    min-height: 600px;
+  }
+
+  .node rect { stroke: #334155; stroke-width: 2; }
+  .link { fill: none; stroke-opacity: 0.5; }
+  .node-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; fill: #94a3b8; }
+
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+</style>
+</head>
+<body>
+
+<div id="header">
+  <span class="title">SPAM FLOW ALLOCATION MATRIX</span>
+  <span class="meta">
+    <span class="live">● LIVE</span>
+    <span>v4.2.1</span>
+    <span>|</span>
+    <span>HOMELAND SECURITY INVESTMENTS</span>
+    <span>|</span>
+    <span id="timestamp"></span>
+  </span>
+</div>
+
+<div id="sidebar">
+  <h3>FLOW LEGEND</h3>
+  <div class="stat-block">
+    <div class="stat-row"><span class="label">INBOUND</span><span class="value" id="inbound">—</span></div>
+    <div class="stat-row"><span class="label">OUTBOUND</span><span class="value" id="outbound">—</span></div>
+    <div class="stat-row"><span class="label">CHANNELS</span><span class="value" id="channels">—</span></div>
+    <div class="stat-row"><span class="label">TOTAL FLOW</span><span class="value" id="total">—</span></div>
+  </div>
+  <div class="classification">UNCLASSIFIED // INSTITUTIONAL USE</div>
+</div>
+
+<div id="main">
+  <div id="chart-title">DIRECTED ALLOCATION FLOW</div>
+  <div id="chart-subtitle">Unsolicited Message Distribution Topology — Source to Sink Analysis</div>
+  <div id="sankey"></div>
+</div>
+
+<script>
+  document.getElementById('timestamp').textContent = new Date().toISOString().slice(0, 19) + 'Z';
+
+  // Absurd spam flow: Nigerian Prince → Wire Transfer → Your Bank Account, etc.
+  const data = {
+    nodes: [
+      { name: 'Nigerian Prince' },
+      { name: 'Viagra / Cialis' },
+      { name: 'Lottery Winner' },
+      { name: 'eBay SafeHarbor' },
+      { name: 'Bank of West' },
+      { name: 'Homeland Security' },
+      { name: 'Wire Transfer Dept' },
+      { name: 'Your Bank Account' },
+      { name: 'Inbox' },
+      { name: 'Spam Folder' },
+      { name: 'Clicked' },
+      { name: 'Deleted' },
+    ],
+    links: [
+      { source: 0, target: 6, value: 120 },
+      { source: 0, target: 8, value: 45 },
+      { source: 1, target: 8, value: 280 },
+      { source: 1, target: 10, value: 12 },
+      { source: 2, target: 8, value: 95 },
+      { source: 2, target: 11, value: 8 },
+      { source: 3, target: 9, value: 60 },
+      { source: 3, target: 8, value: 15 },
+      { source: 4, target: 9, value: 40 },
+      { source: 5, target: 8, value: 110 },
+      { source: 6, target: 7, value: 80 },
+      { source: 6, target: 8, value: 40 },
+      { source: 8, target: 9, value: 200 },
+      { source: 8, target: 11, value: 180 },
+      { source: 8, target: 10, value: 35 },
+    ]
+  };
+
+  const width = document.getElementById('sankey').clientWidth - 40;
+  const height = 560;
+
+  const svg = d3.select('#sankey')
+    .append('svg')
+    .attr('width', width)
+    .attr('height', height);
+
+  const sankey = d3.sankey()
+    .nodeWidth(18)
+    .nodePadding(24)
+    .extent([[20, 20], [width - 20, height - 20]]);
+
+  const graph = {
+    nodes: data.nodes.map(d => ({ ...d })),
+    links: data.links.map(d => ({
+      source: data.nodes[d.source],
+      target: data.nodes[d.target],
+      value: d.value
+    }))
+  };
+  sankey(graph);
+  const { nodes, links } = graph;
+
+  const color = d3.scaleOrdinal()
+    .domain(nodes.map(n => n.name))
+    .range(['#38bdf8', '#22c55e', '#f59e0b', '#ef4444', '#a78bfa', '#06b6d4', '#f97316', '#84cc16', '#64748b', '#94a3b8', '#e2e8f0', '#475569']);
+
+  svg.append('g')
+    .selectAll('.link')
+    .data(links)
+    .join('path')
+    .attr('class', 'link')
+    .attr('d', d3.sankeyLinkHorizontal())
+    .attr('stroke', d => d3.color(color(d.source.name)).brighter(0.5))
+    .attr('stroke-width', d => Math.max(2, d.width));
+
+  const node = svg.append('g')
+    .selectAll('.node')
+    .data(nodes)
+    .join('g')
+    .attr('class', 'node');
+
+  node.append('rect')
+    .attr('x', d => d.x0)
+    .attr('y', d => d.y0)
+    .attr('height', d => d.y1 - d.y0)
+    .attr('width', d => d.x1 - d.x0)
+    .attr('fill', d => color(d.name));
+
+  node.append('text')
+    .attr('class', 'node-label')
+    .attr('x', d => d.x0 < width / 2 ? d.x1 + 8 : d.x0 - 8)
+    .attr('y', d => (d.y0 + d.y1) / 2)
+    .attr('dy', '0.35em')
+    .attr('text-anchor', d => d.x0 < width / 2 ? 'start' : 'end')
+    .text(d => d.name);
+
+  document.getElementById('inbound').textContent = '6';
+  document.getElementById('outbound').textContent = '3';
+  document.getElementById('channels').textContent = '15';
+  document.getElementById('total').textContent = '1.3K msg/s';
+</script>
+</body>
+</html>

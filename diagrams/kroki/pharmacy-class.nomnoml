@@ -1,0 +1,6 @@
+[Pharmacy|best prices; worldwide shipping; total confidentiality; over 5 million customers]
+[Medication|viagra; cialis; propecia]
+[Customer|privacy; money]
+[Pharmacy]-:>[Medication]
+[Pharmacy]-:>[Customer]
+[Customer]->[Medication]

@@ -1,0 +1,32 @@
+%%{init: {"flowchart": {"fontSize": 16}}}%%
+graph TB
+    subgraph alert["the notification"]
+        A["notification of limited account access"]
+        B["we regularly screen activity in the banking system"]
+        C["we would like to ensure your account was not accessed by unauthorized third party"]
+    end
+
+    subgraph restriction["the limitation"]
+        D["we have limited access to sensitive account features"]
+        E["case id number pp 090 292 753"]
+        F["bank of the west account review department"]
+    end
+
+    subgraph response["what you do"]
+        G["please do not reply to this email"]
+        H["visit the help center and clicking contact us"]
+        I["this mailbox is not monitored"]
+    end
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+
+    C -.-> E
+    D --> A
+    I -.-> G

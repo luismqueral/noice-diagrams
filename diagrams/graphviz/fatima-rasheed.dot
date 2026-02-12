@@ -1,0 +1,8 @@
+digraph fatima {
+  rankdir=TB;
+  "Mrs Fatima Rasheed" -> "4.5 million USD";
+  "Late Sheik Mohammed" -> "widow inherited";
+  "breast cancer" -> "humanitarian aid";
+  "20 percent" -> "help retrieve";
+  "security company" -> "lawyer application";
+}

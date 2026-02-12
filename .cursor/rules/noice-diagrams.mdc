@@ -1,0 +1,52 @@
+---
+description: Core creative and technical direction for noice-diagrams
+alwaysApply: true
+---
+
+# noice-diagrams
+
+This project exists to produce absurd diagrams — visuals that look sophisticated, dense, and aesthetically complicated while depicting source material in unexpected, surreal, or comedic ways.
+
+## Creative Philosophy
+
+- **Appearance over accuracy.** The diagram should *look* like it belongs in an academic paper, a NASA control room, or a McKinsey slide deck — but the content should be ridiculous, mundane, or nonsensical.
+- **Interconnectedness over raw density.** The goal is a web of relationships, not a wall of nodes. Every element should connect to at least two others. Slight density — enough to look sophisticated, not so much it becomes noise.
+- **Aesthetic tension.** The gap between how serious the diagram looks and how absurd its content is — that's the whole point. Maximize that gap.
+- **Sophistication in craft.** Use real diagramming techniques: proper alignment, consistent spacing, color palettes, legends, annotations, numbered callouts. The craft should be genuine even when the subject is not.
+- **Randomness over interpretation.** Don't force a conceptual lens onto the source material. Let the pairing of content to diagram type be surprising and somewhat arbitrary — a lottery email becomes a git graph not because it "makes sense" but because the collision is interesting.
+
+## Diagram Style Guidelines
+
+### Aspect Ratio: 4:3
+
+All diagrams must conform to a **4:3 aspect ratio**. The render pipeline outputs at 3200×2400px. When building diagrams, structure content to fill this frame — avoid tall-and-narrow or wide-and-flat layouts. Test that the rendered output doesn't collapse into a sliver or overflow with whitespace. For flowcharts, prefer `LR` (left-right) or `TB` (top-bottom) depending on which fills the 4:3 frame better. If a diagram renders poorly at 4:3, restructure the content — add/remove subgraphs, change direction, or split into sections.
+
+### Interconnectedness
+
+- **Every node should connect to at least two others** — no orphans, no dead ends; the diagram should read as a network, not a list
+- Use `subgraph` to create 2-4 groups; add cross-links (dotted `-.->`) between groups to create the web
+- **Varied topologies** — avoid simple A→B→C; favor hub-and-spoke, mesh networks, cycles, convergence points; mix solid `-->` with dotted `-.->` to distinguish primary flow from secondary/feedback
+- Feedback loops and bidirectional arrows add visual interest without adding bulk
+
+### Slight Density
+
+- Aim for **12-25 nodes** per diagram — enough to look like a real system, not so many the labels become unreadable
+- 2-4 subgraphs is the sweet spot for grouping
+- Use professional color palettes — muted tones, institutional blues/grays, or retro-technical aesthetics
+- A few well-placed annotations or labels beat a wall of them; include legends or footnotes only when they add to the visual composition
+
+## Technical Approach
+
+- **Primary tool: Mermaid** — all diagrams should be built in Mermaid syntax unless a compelling reason exists to use something else
+- **Vary graph types** — use different Mermaid diagram types across the project: flowcharts (TB, LR, BT, RL), sequence diagrams, class diagrams, state diagrams, ER diagrams, journey maps, quadrant charts, Gantt, etc. Avoid defaulting to the same layout for every diagram
+- diagram sources live in `diagrams/` as pure Mermaid files (`.mmd`); PlantUML in `diagrams/plantuml/` (`.puml`); PNGs with transparent background go to `output/transparent/`, white-background PNGs to `output/white/`, SVGs to `output/svg/`, PlantUML PNGs to `output/plantuml/`; HTML data visualizations (D3, Plotly) live in `output/html/` — Sankey, Chord, KPI dashboards, word clouds; run `npm run render:plantuml` for PlantUML
+- Prefer formats that are version-controllable (Mermaid, SVG, code-generated diagrams) over binary blobs
+- Source material will be provided by the user — the assistant's job is to transform that material into an interconnected, well-composed diagram that fills a 4:3 frame
+- Each diagram should be a self-contained file or set of files in the project
+
+## Workflow
+
+1. User provides source material (text, concept, image, scenario)
+2. Assistant proposes a diagram concept — what type of diagram, what absurd angle to take
+3. After alignment, assistant builds the diagram with maximum visual sophistication
+4. Iterate on density, labeling, and comedic timing as needed

@@ -1,0 +1,8 @@
+blockdiag {
+  "EMM System" -> "10k per week" [label = "simple tasks"];
+  "no selling" -> "no recruiting";
+  "advertise" -> "automated system";
+  "full-time automated" -> "residual income";
+  "support" -> "answers all email";
+  "EMM System" [color = "lightgreen"];
+}

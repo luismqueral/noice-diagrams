@@ -1,0 +1,19 @@
+%%{init: {"er": {"fontSize": 14}}}%%
+erDiagram
+    WHARTON {
+        string hi_greg
+        string dec_13th_event
+        string wharton_program
+    }
+    BUSINESS_JOURNALISTS {
+        string beside_itself_with_excitement
+        string your_acceptance
+        string jeff_skilling_visit
+    }
+    WEBI {
+        string webi_program
+        string communicated
+        string this_past_thursday
+    }
+    WHARTON ||--o{ BUSINESS_JOURNALISTS : for
+    BUSINESS_JOURNALISTS }o--o{ WEBI : discussing

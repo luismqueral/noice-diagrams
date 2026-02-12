@@ -1,0 +1,80 @@
+<svg version="1.1" baseProfile="full" width="340.0" height="289.0" viewBox="0 0 340 289" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >[Merchant Account|everyone approved; 24 hours]
+	[Credit Rating|excellent; good; fair; poor]
+	[Express Form|no obligation]
+	[Merchant Account]-:&gt;[Credit Rating]
+	[Merchant Account]-:&gt;[Express Form]</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="normal" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="transparent">
+				<rect x="0.0" y="0.0" height="289.0" width="340.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#eee8d5" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<path d="M86.5 80.0 L59.5 100 L59.5 106.66666666666667 L59.5 106.7 " fill="none"></path>
+					<path d="M54.2 106.7 L59.5 106.7 L64.8 106.7 L59.5 120.0 Z"></path>
+					<path d="M194.5 80.0 L221.5 100 L221.5 131.16666666666666 L221.5 131.2 " fill="none"></path>
+					<path d="M216.2 131.2 L221.5 131.2 L226.8 131.2 L221.5 144.5 Z"></path>
+					<g data-name="Merchant Account">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Merchant Account">
+							<rect x="55.5" y="0.0" height="80.0" width="170.0" data-name="Merchant Account"></rect>
+							<path d="M55.5 32.0 L225.5 32.0" fill="none" data-name="Merchant Account"></path>
+						</g>
+						<g transform="translate(55.5, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Merchant Account" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Merchant Account" data-compartment="0">
+								<text x="77.0" y="14.1" stroke="none" text-anchor="middle" data-name="Merchant Account" data-compartment="0">Merchant Account</text>
+								
+							</g>
+						</g>
+						<g transform="translate(55.5, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Merchant Account" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Merchant Account" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="Merchant Account" data-compartment="1">everyone approved</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="Merchant Account" data-compartment="1">24 hours</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="Credit Rating">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Credit Rating">
+							<rect x="0.0" y="120.0" height="113.0" width="119.0" data-name="Credit Rating"></rect>
+							<path d="M0.0 152.0 L119.0 152.0" fill="none" data-name="Credit Rating"></path>
+						</g>
+						<g transform="translate(0, 120)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Credit Rating" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Credit Rating" data-compartment="0">
+								<text x="51.5" y="14.1" stroke="none" text-anchor="middle" data-name="Credit Rating" data-compartment="0">Credit Rating</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 152)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Credit Rating" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Credit Rating" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="Credit Rating" data-compartment="1">excellent</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="Credit Rating" data-compartment="1">good</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="Credit Rating" data-compartment="1">fair</text>
+								<text x="0.0" y="62.7" stroke="none" data-name="Credit Rating" data-compartment="1">poor</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="Express Form">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Express Form">
+							<rect x="159.0" y="144.5" height="64.0" width="125.0" data-name="Express Form"></rect>
+							<path d="M159.0 176.5 L284.0 176.5" fill="none" data-name="Express Form"></path>
+						</g>
+						<g transform="translate(159, 144.5)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Express Form" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Express Form" data-compartment="0">
+								<text x="54.5" y="14.1" stroke="none" text-anchor="middle" data-name="Express Form" data-compartment="0">Express Form</text>
+								
+							</g>
+						</g>
+						<g transform="translate(159, 176.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Express Form" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Express Form" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="Express Form" data-compartment="1">no obligation</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

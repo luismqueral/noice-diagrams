@@ -1,0 +1,18 @@
+[TaxLien]
+*id
+parcel
+amount_paid
++location_id
+
+[Property]
+*id
+acres
+owner_forfeited
+
+[Investor]
+*id
+name
+sale_amount
+
+TaxLien *--1 Property
+Investor *--* TaxLien

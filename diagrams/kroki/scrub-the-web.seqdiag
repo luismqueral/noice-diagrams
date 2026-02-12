@@ -1,0 +1,7 @@
+seqdiag {
+  "User" -> "ScrubTheWeb" [label = "submit datapest.net"];
+  "ScrubTheWeb" -> "User" [label = "confirmation required jul 28"];
+  "User" -> "216.219.253.6" [label = "IP address"];
+  "Scrubby" [label = "robot cannot respond"];
+  "ScrubTheWeb" [color = "wheat"];
+}

@@ -1,0 +1,18 @@
+[Widow]
+*id
+name
+condition
+percent_offer
+
+[SecurityCompany]
+*id
+deposited_amount
++beneficiary_id
+
+[Lawyer]
+*id
+application
+retrieval
+
+Widow *--1 SecurityCompany
+SecurityCompany *--1 Lawyer

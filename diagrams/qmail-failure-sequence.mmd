@@ -1,0 +1,11 @@
+%%{init: {"sequence": {"fontSize": 18}}}%%
+sequenceDiagram
+    participant qmail_send
+    participant gigas_keys_be
+    participant recipient
+
+    qmail_send->>gigas_keys_be: hi this is the qmail send program
+    gigas_keys_be->>recipient: i wasn't able to deliver your message
+    recipient->>qmail_send: this is a permanent error
+    qmail_send->>recipient: i've given up sorry it didn't work out
+    Note over qmail_send,recipient: this address no longer accepts mail

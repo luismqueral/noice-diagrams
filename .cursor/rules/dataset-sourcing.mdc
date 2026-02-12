@@ -1,0 +1,71 @@
+---
+description: Guides discovery and integration of new gritty, underground, and absurd datasets for diagram source material
+alwaysApply: true
+---
+
+# Dataset Sourcing
+
+This project runs on raw, unfiltered human language colliding with visual forms it was never meant for. The spam corpus (`emails.csv`) set the standard — desperate, broken, surreal text rendered as serious diagrams. This rule governs how to find, evaluate, and integrate new datasets that meet that standard.
+
+## What Makes a Dataset Good
+
+A source is worth incorporating if it has most of these qualities:
+
+- **Desperation or delusion** — the text was written by someone trying too hard, lying, begging, scamming, ranting, or genuinely unhinged
+- **Broken language** — misspellings, odd grammar, machine translation artifacts, legalese gone wrong, ALL CAPS outbursts; the rougher the better
+- **Unintentional poetry** — compressed phrases that accidentally sound profound, beautiful, or haunting when removed from context
+- **Named entities and specifics** — real names, dollar amounts, cities, dates, product names, case numbers — these become diagram nodes
+- **Mundanity meets grandiosity** — small stakes described with enormous gravity, or enormous stakes described casually
+- **Volume** — enough rows/entries to sample broadly without repeating; ideally 500+ entries
+
+## Where to Look
+
+### Tier 1: Gritty Gold (highest priority)
+- **Scam/fraud communications** — 419 advance-fee fraud letters, romance scam transcripts, phishing campaigns, MLM recruitment scripts
+- **Complaint databases** — FCC complaints about TV content, BBB complaints, consumer protection filings, HOA violation letters
+- **Paranormal/conspiracy reports** — UFO sighting databases (NUFORC), cryptid reports, conspiracy forum posts, doomsday predictions
+- **Drug experience reports** — trip reports with timestamps and dosages, substance interaction charts
+- **Dark marketplace listings** — seized darknet market product descriptions, vendor ratings, shipping policies (use only publicly released research datasets)
+- **Court filings and legal absurdity** — sovereign citizen motions, small claims transcripts, bizarre patent applications, cease-and-desist letters
+
+### Tier 2: Mundane Surrealism
+- **Reviews of the unreviewable** — 1-star reviews of national parks, Google reviews of prisons/DMVs/hospitals, Amazon reviews of obviously absurd products
+- **Missed connections / personal ads** — Craigslist missed connections, historical newspaper personals, dating app bios
+- **Police blotters** — small-town incident reports where the "crime" is a raccoon or a noise complaint, written in full police procedural language
+- **Autocomplete and search queries** — what people actually type into search engines; anonymized query logs
+- **Fortune cookies and horoscopes** — compressed, vague, accidentally cosmic
+
+### Tier 3: Institutional Absurdity
+- **Government communications** — FOIA-released memos, declassified documents with heavy redaction, bureaucratic correspondence
+- **Corporate earnings call transcripts** — executives describing catastrophic failures in euphemism
+- **Academic paper abstracts** — especially from predatory journals; real abstracts from questionable research
+- **Terms of service / EULAs** — the language nobody reads, often containing bizarre clauses
+- **Recall notices** — product safety recalls where the product defect is described in clinical detail
+
+## Integration Protocol
+
+When adding a new dataset:
+
+1. **Drop the raw data file** into the project root (CSV, JSON, or plain text) alongside `emails.csv`
+2. **Create a companion interpretation rule** in `.cursor/rules/` modeled on `spam-interpretation.mdc` — describe the columns/fields, mining strategies specific to that dataset, and what makes its language special
+3. **Name diagram files** with a prefix or naming convention that hints at the source but doesn't rigidly categorize — the datasets should cross-pollinate
+4. **Cross-pollinate across datasets** — the best diagrams will mix entities from multiple sources; a Nigerian prince node connected to a UFO sighting connected to an Amazon review of a banana slicer
+5. **Preserve voice absolutely** — the rule from `spam-interpretation.mdc` applies universally: labels must use actual language from the source data; invented text only for structural framing
+
+## Evaluation Checklist
+
+Before committing to a new dataset, verify:
+
+- [ ] Can you open a random entry and immediately picture it as a diagram node label?
+- [ ] Does the language have texture — broken grammar, weird specifics, emotional extremes?
+- [ ] Is it publicly available and ethically usable (research datasets, public records, creative commons)?
+- [ ] Does it bring a *different flavor* than existing sources? (Don't add another spam corpus — add something that smells different)
+- [ ] Is there enough volume to sustain 20+ diagrams without repeating?
+
+## What to Avoid
+
+- **Clean, well-structured data** — if it looks like it belongs in a dashboard, it's too boring
+- **Fictional/generated text** — the whole point is *real* humans writing *real* things that happen to be absurd; LLM-generated gibberish doesn't have the same energy
+- **Ethically fraught personal data** — no doxxing, no leaked private communications that weren't part of a public legal proceeding or research release; use anonymized or already-public datasets
+- **Anything requiring authentication or payment** — stick to freely available research corpora, public records, and creative commons sources
+- **Datasets that are *trying* to be funny** — curated humor collections miss the point; the humor here is accidental, emergent from sincerity meeting absurdity

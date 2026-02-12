@@ -1,0 +1,27 @@
+%%{init: {"flowchart": {"fontSize": 16}}}%%
+graph TB
+    subgraph capability["what it does"]
+        A["easy email searcher"]
+        B["harvest 100000 email addresses in one hour"]
+        C["32 bit windows program for e mail marketing"]
+        D["multi threads up to 512 connections"]
+        E["verify more than 5500 addresses per minute at 56 kbps"]
+    end
+
+    subgraph economics["the deal"]
+        F["full version only 39 dollars 95"]
+        G["removal at btamail dot net dot cn"]
+        H["save the searching progress and load it to resume"]
+    end
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+
+    D -.-> E
+    B --> F
+    G -.-> A
+    H --> D

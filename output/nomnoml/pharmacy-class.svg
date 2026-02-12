@@ -1,0 +1,85 @@
+<svg version="1.1" baseProfile="full" width="264.0" height="426.0" viewBox="0 0 264 426" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >[Pharmacy|best prices; worldwide shipping; total confidentiality; over 5 million customers]
+	[Medication|viagra; cialis; propecia]
+	[Customer|privacy; money]
+	[Pharmacy]-:&gt;[Medication]
+	[Pharmacy]-:&gt;[Customer]
+	[Customer]-&gt;[Medication]</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="normal" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="transparent">
+				<rect x="0.0" y="0.0" height="426.0" width="264.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<path d="M72.2 113.0 L61 133 L61 193 L61 193 L61 253 L61 253 L66.46587768816097 261.70727027067505 L66.5 261.7 " fill="none"></path>
+					<path d="M61.9 264.5 L66.5 261.7 L71.0 258.9 L73.6 273.0 Z"></path>
+					<path d="M135.8 113.0 L147 133 L147 139.66666666666666 L147.0 139.7 " fill="none"></path>
+					<path d="M141.7 139.7 L147.0 139.7 L152.3 139.7 L147.0 153.0 Z"></path>
+					<path d="M147.0 233.0 L147 253 L137.9896888931458 267.3536351353375 L138.0 267.4 " fill="none"></path>
+					<path d="M137.0 258.9 L138.0 267.4 L146.1 264.5 L134.4 273.0 Z"></path>
+					<g data-name="Pharmacy">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Pharmacy">
+							<rect x="0.0" y="0.0" height="113.0" width="208.0" data-name="Pharmacy"></rect>
+							<path d="M0.0 32.0 L208.0 32.0" fill="none" data-name="Pharmacy"></path>
+						</g>
+						<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Pharmacy" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Pharmacy" data-compartment="0">
+								<text x="96.0" y="14.1" stroke="none" text-anchor="middle" data-name="Pharmacy" data-compartment="0">Pharmacy</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Pharmacy" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Pharmacy" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="Pharmacy" data-compartment="1">best prices</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="Pharmacy" data-compartment="1">worldwide shipping</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="Pharmacy" data-compartment="1">total confidentiality</text>
+								<text x="0.0" y="62.7" stroke="none" data-name="Pharmacy" data-compartment="1">over 5 million customers</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="Medication">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Medication">
+							<rect x="53.0" y="273.0" height="97.0" width="102.0" data-name="Medication"></rect>
+							<path d="M53.0 305.0 L155.0 305.0" fill="none" data-name="Medication"></path>
+						</g>
+						<g transform="translate(53, 273)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Medication" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Medication" data-compartment="0">
+								<text x="43.0" y="14.1" stroke="none" text-anchor="middle" data-name="Medication" data-compartment="0">Medication</text>
+								
+							</g>
+						</g>
+						<g transform="translate(53, 305)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Medication" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Medication" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="Medication" data-compartment="1">viagra</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="Medication" data-compartment="1">cialis</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="Medication" data-compartment="1">propecia</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="Customer">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Customer">
+							<rect x="101.0" y="153.0" height="80.0" width="92.0" data-name="Customer"></rect>
+							<path d="M101.0 185.0 L193.0 185.0" fill="none" data-name="Customer"></path>
+						</g>
+						<g transform="translate(101, 153)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Customer" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Customer" data-compartment="0">
+								<text x="38.0" y="14.1" stroke="none" text-anchor="middle" data-name="Customer" data-compartment="0">Customer</text>
+								
+							</g>
+						</g>
+						<g transform="translate(101, 185)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Customer" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Customer" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="Customer" data-compartment="1">privacy</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="Customer" data-compartment="1">money</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

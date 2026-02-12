@@ -1,0 +1,7 @@
+seqdiag {
+  "Sender" -> "MTA" [label = "deliver"];
+  "MTA" -> "info@kvmdoor.com" [label = "attempt"];
+  "MTA" <-- "kvmdoor" [label = "failed"];
+  "MTA" --> "Sender" [label = "DSN failure"];
+  "automatically generated" [label = "status"];
+}
