@@ -1,8 +1,11 @@
 # Changelog
 
 ## 2026-02-12
+- sourced four new gritty datasets to expand beyond `emails.csv` — `nuforc_reports.csv` (80K+ UFO sighting reports from NUFORC with shapes, locations, and civilian panic narratives), `cpsc_recalls.csv` (1,885 product recalls with clinical hazard descriptions of everyday objects becoming lethal), `legaladvice_reddit.csv` (~10K r/legaladvice posts with compressed desperation titles and confessional body text), `cfpb_complaints.csv` (5K consumer financial complaints with XXXX redactions and sovereign-citizen-adjacent legal language)
+- added `new-sources-interpretation.mdc` cursor rule — mining strategies for all four new datasets, column descriptions, what makes each source special, and cross-pollination patterns for mixing sources in single diagrams
+- added `dataset-sourcing.mdc` cursor rule — codifies what makes a good source dataset (desperation, broken language, unintentional poetry, named entities), tiered sourcing categories, integration protocol, and evaluation checklist
 - initialized git repo with remote at github.com/luismqueral/noice-diagrams
-- added README.md with project description, 6-diagram gallery (journey, git graph, class, sequence, flowchart, ER), render pipeline docs, and output structure overview
+- rewrote README.md to match collide-o-scope aesthetic — all lowercase, terse, diagram images in a 2-column grid with no titles or captions
 - added .gitignore for node_modules and .DS_Store
 
 ## 2026-02-12
@@ -16,6 +19,9 @@
 - added npm scripts — render:kroki, render:kroki:svg, render:graphviz
 
 ## 2026-02-12
+- updated all four render engines to enforce 4:3 aspect ratio — `render-graphviz.js` now uses `-Gsize=16,12! -Gdpi=200 -Gratio=fill` for 3200x2400 output; `render-kroki.js` injects size directives for graphviz/plantuml/blockdiag/seqdiag sources before sending to API, plus PNG aspect ratio checking on output; `render-plantuml.js` injects `skinparam dpi 200` and `scale max 3200*2400` after @startuml; `render-diagrams.js` adds PNG aspect ratio verification and SVG viewBox post-processing
+- added `validate-diagrams.js` — audits all PNG output for 4:3 compliance (reads IHDR bytes directly, no image library needed), validates Mermaid flowchart sources for node count (target 12-25) and connectivity (flags nodes with <2 connections); properly detects and skips non-flowchart types (sequence, class, state, ER, gantt, pie, journey, mindmap, gitGraph); reports breakdown by diagram type
+- added `npm run validate` and `npm run render:all` scripts to package.json
 - revised all three cursor rules to prioritize randomness over interpretive lenses, interconnectedness over raw density, and 4:3 aspect ratio compliance — `noice-diagrams.mdc` now targets 12-25 nodes with 2-4 subgraphs, every node connecting to at least two others; `spam-interpretation.mdc` replaced the corporate/military/academic lens framework with a randomness-first approach (mismatch between content and diagram type is the point); `creative-consultation.mdc` updated proposal format to focus on connection plan and 4:3 composition instead of interpretive angles
 - added two new cursor rules for creative consultation framework — `creative-consultation.mdc` defines the collaborative process (proposal format, iteration signals, batch thinking, always proposing multiple conceptual directions before implementation) and `spam-interpretation.mdc` codifies strategies for mining `emails.csv`
 
